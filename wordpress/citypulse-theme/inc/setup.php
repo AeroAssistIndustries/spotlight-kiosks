@@ -84,6 +84,40 @@ add_action( 'init', function () {
 	}
 }, 20 );
 
+/** Once (theme 1.4.4, Dec 2026): phone number by the main buttons, contract terms by checkout, extra-location price on the home slide, softer payback line. Every other edit stays. */
+add_action( 'init', function () {
+	if ( (int) get_option( 'citypulse_content_v' ) >= 2 ) {
+		return;
+	}
+	$swap = array(
+		'<span>new regular customer can pay for the whole year</span>' => '<span>new regular customer could cover the whole year</span>',
+		'<li>12 months on screen (or month to month)</li>' => '<li>One-year term, billed yearly or monthly</li>',
+		'<ul class="hero2-points">' => '<p class="hero2-call">Questions? Call <a href="tel:+16029755513">602-975-5513</a></p>
+      <ul class="hero2-points">',
+		'<li>Report of views, taps and scans</li></ul>' => '<li>Report of views, taps and scans</li></ul>
+    <p class="fine co-help">One-year term that renews yearly. Cancel any time and it won’t renew. Questions? Call <a href="tel:+16029755513">602-975-5513</a>.</p>',
+		'<p class="slide-note">Or <span class="cp-p" data-reg="$120">$90</span> a month per location. ' => '<p class="slide-note">Or <span class="cp-p" data-reg="$120">$90</span> a month per location. Each location after 5 is <span class="cp-p" data-reg="$600">$450</span> a year. ',
+	);
+	$pages = get_posts( array( 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => -1 ) );
+	kses_remove_filters();
+	foreach ( $pages as $pg ) {
+		$new = $pg->post_content;
+		foreach ( $swap as $from => $to ) {
+			if ( false !== strpos( $new, $from ) && false === strpos( $new, $to ) ) {
+				$new = str_replace( $from, $to, $new );
+			}
+		}
+		if ( $new !== $pg->post_content ) {
+			wp_update_post( array( 'ID' => $pg->ID, 'post_content' => wp_slash( $new ) ) );
+		}
+	}
+	kses_init_filters();
+	update_option( 'citypulse_content_v', 2 );
+	if ( function_exists( 'wp_cache_flush' ) ) {
+		wp_cache_flush();
+	}
+}, 21 );
+
 /** Once per brand update: fix the site name if the host set it as one word (e.g. "Citypulsekiosks"). */
 add_action( 'init', function () {
 	if ( (int) get_option( 'citypulse_brand_v' ) >= 2 ) {

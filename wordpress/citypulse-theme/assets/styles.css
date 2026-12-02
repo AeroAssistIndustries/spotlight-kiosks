@@ -2265,3 +2265,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #0F1C2B !imp
 @media (max-width:980px){.step-list.cr-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.step-list.cr-steps{grid-template-columns:1fr}}
 .careers-page~.m-cta{display:none!important}
+/* 1.4.4: phone by the hero buttons, terms note by checkout */
+.hero2-call{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.hero2-call a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hero-live .hero2-call{color:#b5c2cf}
+.hero-live .hero2-call a{color:#fff}
+.co-help{margin:0;color:var(--paper);opacity:.9;line-height:1.5}
+.co-help a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}

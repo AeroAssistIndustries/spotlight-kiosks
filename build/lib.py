@@ -127,7 +127,7 @@ def footer():
       {socials_html()}
     </div>
   </div>
-  <div class="wrap footer-base"><span>© <span id="year">2026</span> CityPulse Kiosks. All rights reserved.</span><nav aria-label="Legal"><a href="{{R}}privacy/">Privacy Policy</a><a href="{{R}}terms/">Terms &amp; Conditions</a><a href="https://citypulse-sales-studio.pages.dev/" rel="nofollow">Team login</a><a href="https://spotlight-kiosks.sarvesh-bb0.workers.dev/admin" rel="nofollow">Owner login</a></nav></div>
+  <div class="wrap footer-base"><span>© <span id="year">2026</span> CityPulse Kiosks. All rights reserved.</span><nav aria-label="Legal"><a href="{{R}}privacy/">Privacy Policy</a><a href="{{R}}terms/">Terms &amp; Conditions</a><a href="https://citypulse-sales-studio.pages.dev/" rel="nofollow">Team login</a></nav></div>
 </footer>
 <div class="m-cta" id="m-cta"><span><b>[[W:y1]] [[P:y1]]/yr</b>one location, or [[P:mo]]/mo<span class="cp-sale"> · 25% off</span></span><a class="btn" href="{{R}}#get-started">Get started</a></div>'''
 

@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.4.3' );
+define( 'CITYPULSE_VERSION', '1.4.4' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -139,3 +139,7 @@ add_action( 'template_redirect', function () {
 	get_footer();
 	exit;
 } );
+
+/** Don't advertise the WordPress version in the page head or feeds. */
+remove_action( 'wp_head', 'wp_generator' );
+add_filter( 'the_generator', '__return_empty_string' );
