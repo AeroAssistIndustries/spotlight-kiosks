@@ -697,3 +697,11 @@ ${lines.map((l, i) => `<text x="90" y="${(tall ? 200 : 380) + i * fs * 1.08}" fo
   new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible && !document.hidden ? play() : pause(); }, { threshold: 0.35 }).observe(stage);
   document.addEventListener("visibilitychange", function () { document.hidden || !visible ? pause() : play(); });
 })();
+
+/* A business name typed on the 3D kiosk follows the visitor to checkout. */
+(function () {
+  try {
+    var v = JSON.parse(sessionStorage.getItem("k3-ad") || "[]"), f = document.querySelector('input[name="business"]');
+    if (f && v[0] && !f.value) f.value = String(v[0]).slice(0, 60);
+  } catch (e) { /* nothing saved */ }
+})();

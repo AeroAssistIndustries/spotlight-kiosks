@@ -14,6 +14,8 @@ def edit(f,fn):
 shutil.rmtree(T+'/assets/k3d',ignore_errors=True)
 for f in ('kiosk-lexen.jpg','kiosk-lexen-sm.jpg','kiosk-screen.jpg','kiosk-screen-sm.jpg'): shutil.copy(R+'/assets/'+f,T+'/assets/'+f)
 edit(T+'/assets/styles.css',lambda s:s.replace('.tk-hero h1{font:','.tk-hero h2{font:'))
+SN='\n/* A business name typed on the 3D kiosk follows the visitor to checkout. */\n(function () {\n  try {\n    var v = JSON.parse(sessionStorage.getItem("k3-ad") || "[]"), f = document.querySelector(\'input[name="business"]\');\n    if (f && v[0] && !f.value) f.value = String(v[0]).slice(0, 60);\n  } catch (e) { /* nothing saved */ }\n})();\n'
+edit(T+'/assets/site.js',lambda s:s if 'k3-ad' in s else s.rstrip()+'\n'+SN)
 # 2 version and scripts
 edit(T+'/style.css',lambda s:re.sub(r'(?m)^Version: .*$','Version: '+NEW,s))
 def fn(s):

@@ -2,7 +2,7 @@
 # Markup lives in build/k3d/stage.html, the code in build/k3d/src (bundled to assets/k3d/city.js by build/k3d/build.sh).
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = "1"                                   # raise after every rebuild of assets/k3d so browsers fetch the new files
+V = "2"                                   # raise after every rebuild of assets/k3d so browsers fetch the new files
 CSS = (f"k3d/k3d.css?v={V}", f"k3d/renders.css?v={V}")
 JS = (f"k3d/city.js?v={V}",)
 

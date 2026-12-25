@@ -1,5 +1,5 @@
 /* CityPulse in 3D: stage, copy, controls and labels */
-.k3{--teal:#22C7B6;--ink:#0F1C2B;--line:rgba(255,255,255,.16);--sub:rgba(255,255,255,.74);--glass:rgba(9,18,29,.62);position:relative;isolation:isolate;overflow:hidden;background:#03070d;color:#fff;height:calc(100vh - var(--head-h,0px));height:calc(100svh - var(--head-h,0px));min-height:600px;max-height:1100px;font-family:"CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.k3{--teal:#22C7B6;--ink:#0F1C2B;--line:rgba(255,255,255,.16);--sub:rgba(255,255,255,.74);--glass:rgba(9,18,29,.62);position:relative;isolation:isolate;overflow:hidden;background:#03070d;color:#fff;height:calc(100vh - var(--head-h,0px));height:calc(100svh - var(--head-h,0px));min-height:500px;max-height:1100px;font-family:"CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 /* on the CityPulse site the words line up with the logo in the header */
 .k3-site{--k3-left:calc(max(0px,(100vw - 1200px)/2) + clamp(20px,4vw,40px))}
 .r3.k3-site{--pad:calc(max(0px,(100vw - 1200px)/2) + clamp(20px,4vw,40px))}
