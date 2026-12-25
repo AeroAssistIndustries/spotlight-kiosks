@@ -9,6 +9,7 @@ import { loadModel, materials, build, setApart, APART, INNER, FINISH } from './k
 import { Screen3D, G } from './screen.js';
 import { Ticker } from './ticker.js';
 import { Places, CAT, NORTH } from './places.js';
+import { breath, caught, prepare } from './gentle.js';
 
 const FONT = '"CP Inter","Inter",Arial,sans-serif';
 const WIDE = { c21: [-1.80, 0], w27: [-1.03, 0], f32: [-.30, 0], t43: [.50, 0], x55: [1.46, 0] }, NARROW = { c21: [-.92, .58], w27: [1.0, .22], f32: [-.06, .82], t43: [-.50, -.50], x55: [.42, -.72] };
@@ -21,7 +22,8 @@ export async function mount(el, opts = {}) {
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .08, 90), post = new Post(R), phone = small(); let pr = Math.min(devicePixelRatio || 1, opts.maxDpr || (phone ? 2 : 1.75)); post.samples = pr >= 1.75 ? 2 : 4; if (opts.samples !== undefined) post.samples = opts.samples;
   const font = opts.font === false ? null : new FontFace('CP Inter', `url(${opts.fontUrl || base + 'inter.woff2'})`, { weight: '100 900' }); if (font) font.load().then(f => document.fonts.add(f)).catch(() => 0);
   const [ui, kinds] = await Promise.all([fetch(base + 'ui.json' + (opts.v ? '?v=' + opts.v : '')).then(r => r.json()), loadModel(base + 'kiosk.txt' + (opts.v ? '?v=' + opts.v : '')), font ? Promise.race([font.loaded.catch(() => 0), new Promise(r => setTimeout(r, 1800))]) : 0]);
-  const env = studio(R, { size: phone ? 256 : 512 }), M = materials(env), city = new City(scene, { small: phone }), U = city.U, plz = plaza(U); scene.add(plz);
+  /* calm: a computer with modest graphics, started by hand. Everything is prepared in small steps, drawn 30 times a second at most, and nothing is drawn while nothing happens. */
+  const calm = !!opts.calm, tell = opts.tell || (() => {}); tell(.1); const env = await studio(R, { size: phone || calm ? 256 : 512, calm }); tell(.25); const M = materials(env), city = new City(scene, { small: phone }), U = city.U, plz = plaza(U); scene.add(plz);
   new THREE.ImageLoader().load(base + 'ui/logo-kiosk.webp' + (opts.v ? '?v=' + opts.v : ''), im => { const t = new THREE.Texture(im); t.anisotropy = 8; t.needsUpdate = true; M.name.alphaMap = t; M.name.needsUpdate = true; });
   const K = build('t43', kinds.t43, M), info = K.info; scene.add(K.root); const uiK = info.sw / 1080, uiZ = info.zf - .0003;
   const S = new Screen3D(ui, base + 'ui/', { live: !!opts.live, still, v: opts.v }); S.g.scale.setScalar(uiK); S.g.position.set(0, info.scy, uiZ); K.root.add(S.g); await S.init();
@@ -110,7 +112,7 @@ export async function mount(el, opts = {}) {
   /* ---------- controls ---------- */
   const api = {
     st, S, city, places, tick, ui, cam, R, post, M, K, kinds, get mode() { return st.mode; }, touched() { st.idle = 0; if (opts.onTouch) opts.onTouch(); },
-    set(mode) {
+    set(mode) { if (api.wake) api.wake();
       if (mode === st.mode) return; const was = st.mode; st.mode = mode; st.uy = ((st.uy + Math.PI) % TAU + TAU) % TAU - Math.PI; st.vy = 0; st.up = 0; if (mode !== 'city') st.auto = 0; if (Math.abs(st.uy) > .001 && mode !== 'orbit') { st.byaw += st.uy; st.uy = 0; } else if (mode === 'orbit') { st.byaw += st.uy; st.uy = 0; }
       st.eT = mode === 'parts' ? 1 : 0; st.liftT = mode === 'parts' || mode === 'sizes' ? 1 : 0; st.sizeT = mode === 'sizes' ? 1 : 0; st.sizePick = false; S.adT = mode === 'ad' ? 1 : 0; S.LT = mode === 'touch' ? 1 : mode === 'orbit' ? 2 : mode === 'ad' ? 1 : .5; st.riseT = mode === 'touch' && !isPhone() ? .84 : 0; tick.kT = 0; if (mode === 'sizes') { makeStage(); S.flat(); }
       if (mode === 'city') { const busy = places.list.some(p => p.onT); if (!busy) { if (S.id === 'attract' || S.id === 'home') S.go('near-all'); else places.show(places.list.filter(p => p.m <= 30).map(p => p.id)); } } else if ((mode === 'orbit' || mode === 'ad' || mode === 'parts' || mode === 'sizes') && S.id !== 'home') S.goHome();
@@ -151,13 +153,17 @@ export async function mount(el, opts = {}) {
     const gl = R.getContext(), px = new Uint8Array(4), on = U.uOn.value, k = tick.k, vis = tick.mesh.visible, pw = G.uPow.value; U.uOn.value = 9; G.uPow.value = 1; const log = [], time = n => { let b = 1e9; for (let i = 0; i < n; i++) { const s = performance.now(); render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (i > 1) b = Math.min(b, performance.now() - s); } return b; };
     for (let l = 0; l < 3; l++) { if (l === 1 && sm0 <= 2) continue; detail(l); if (l === 2) break; const t = time(l ? 6 : 9); log.push(+t.toFixed(1)); if (t < 12) break; } api.trial = log; U.uOn.value = on; tick.u.uK.value = k; tick.mesh.visible = vis; G.uPow.value = pw;
   }
-  function loop(now) { raf = requestAnimationFrame(loop); if (document.hidden || !st.seen) { last = now; return; } const raw = Math.max(0, (now - last) / 1000 || 0); last = now; slow.run = raw > .1 ? slow.run + 1 : 0; if (raw > 0 && raw < .5 && (raw <= .1 || slow.run > 30)) { slow.n++; slow.ema += (raw - slow.ema) * .05; if (slow.n > 150 && slow.ema > .0245 && slow.lvl < 4 && !opts.fixed) { slow.n = 0; slow.ema = .017; detail(slow.lvl + 1); } } frame(Math.min(.05, raw)); }
+  /* at rest: one last picture at full sharpness, whatever was left out while things moved */
+  let low = -1; function settle() { run(false); if (slow.lvl < 2 || low >= 0) return; low = slow.lvl; post.samples = Math.min(sm0, 2); pr = pr0; post.levels = 3; post.bloom = true; st.dirty = true; size(); render(); placeLabels(0); }
+  let stir = 0; const awake = () => { stir = performance.now(); if (calm && !running && api.ready) { if (low >= 0) { detail(low); low = -1; render(); } run(true); } }; if (calm) for (const e of ['pointerdown', 'pointermove', 'keydown', 'input', 'click', 'touchstart']) el.addEventListener(e, awake, { passive: true }); if (calm) { addEventListener('resize', awake); document.addEventListener('visibilitychange', awake); }
+  function loop(now) { raf = requestAnimationFrame(loop); if (document.hidden || !st.seen) { last = now; return; } if (calm) { if (now - last < 30) return; if (st.intro > 6 && !st.drag && now - stir > 6500 && Math.abs(st.vy) < .002) { settle(); return; } } const raw = Math.max(0, (now - last) / 1000 || 0); last = now; slow.run = raw > .1 ? slow.run + 1 : 0; if (raw > 0 && raw < .5 && (raw <= .1 || slow.run > 30)) { slow.n++; slow.ema += (raw - slow.ema) * .05; if (slow.n > 150 && slow.ema > (calm ? .052 : .0245) && slow.lvl < 4 && !opts.fixed) { slow.n = 0; slow.ema = .017; detail(slow.lvl + 1); } } frame(Math.min(.05, raw)); }
   function run(on) { if (on && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on && running) { running = false; cancelAnimationFrame(raf); } }
   const eyes = []; if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { st.seen = es[es.length - 1].isIntersecting; }, { threshold: .01 }); o.observe(canvas); eyes.push(o); } if ('ResizeObserver' in window) { const o = new ResizeObserver(() => { st.dirty = true; labels.forEach(l => { l.w = l.h = 0; }); }); o.observe(canvas); eyes.push(o); }
-  api.detail = l => detail(l); api.dispose = () => { run(false); ac.abort(); eyes.forEach(o => o.disconnect()); try { R.dispose(); } catch (e) { /* gone already */ } };
+  api.wake = awake; api.detail = l => detail(l); api.dispose = () => { run(false); ac.abort(); eyes.forEach(o => o.disconnect()); try { R.dispose(); } catch (e) { /* gone already */ } };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); api.dispose(); if (opts.onLost) opts.onLost(); });
   size(); setLabels('orbit'); st.byaw = undefined; S.LT = .4; { const g = goal(); st.P.set(...g.P); } camera(0, true); if (st.intro > 90) camera(0, true); advance(0);
   // every program and picture is ready before the first frame, so the opening plays without a stutter
-  { const t0 = performance.now(); R.setRenderTarget(post.rt); const a = R.compileAsync(scene, cam); R.setRenderTarget(null); await Promise.race([Promise.all([a, post.warm()]).catch(() => 0), new Promise(r => setTimeout(r, 25000))]); S.warm(R); if (tick.tex) R.initTexture(tick.tex); if (!opts.fixed && !opts.manual) trial(); api.warmMs = Math.round(performance.now() - t0); }
-  frame(0); if (!opts.manual) run(true); el.classList.add('k3-live'); return api;
+  if (calm) { await prepare(R, post.rt, scene, cam, p => tell(.3 + p * .6)); await post.warm().catch(() => 0); S.warm(R); if (tick.tex) R.initTexture(tick.tex); await caught(R); detail(2); let t = 0; for (let i = 0; i < 4; i++) { const q = performance.now(); render(); await caught(R); if (i > 1) t += (performance.now() - q) / 2; } if (t > 30) detail(t > 52 ? 4 : 3); api.trial = [Math.round(t)]; tell(1); }
+  else { const t0 = performance.now(); R.setRenderTarget(post.rt); const a = R.compileAsync(scene, cam); R.setRenderTarget(null); await Promise.race([Promise.all([a, post.warm()]).catch(() => 0), new Promise(r => setTimeout(r, 25000))]); S.warm(R); if (tick.tex) R.initTexture(tick.tex); if (!opts.fixed && !opts.manual) trial(); api.warmMs = Math.round(performance.now() - t0); }
+  frame(0); api.ready = true; stir = performance.now(); if (!opts.manual) run(true); el.classList.add('k3-live'); return api;
 }

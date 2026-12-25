@@ -1,5 +1,6 @@
 /* Reflections for the kiosk: a dark room with soft light panels, painted once into an environment map. */
 import * as THREE from 'three';
+import { reflections } from './gentle.js';
 export function studio(R, o = {}) {
   const s = new THREE.Scene(), sky = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `varying vec3 p; void main(){ float y = normalize(p).y; vec3 c = mix(vec3(.010,.020,.034), vec3(.022,.040,.064), smoothstep(-.1, .9, y)); c += vec3(.02,.30,.27) * exp(-abs(y + .10) * 9.) * .75; c += vec3(.42,.26,.13) * exp(-abs(y + .16) * 16.) * .30; c = mix(c, vec3(.004,.010,.016), 1. - smoothstep(-.5, -.14, y)); gl_FragColor = vec4(c, 1.); }` })); s.add(sky);
@@ -17,5 +18,7 @@ export function studio(R, o = {}) {
   panel(3.2, 12, [-7.4, 2.5, -12], [.80, .92, 1], 1.5); panel(3, 9, [13, 3, -6], [.70, .90, 1], 4.0); panel(3, 9, [-13, 3, -6], [1, .92, .84], 3.4);                // warm rim
   panel(12, 2.4, [0, -5.5, 12], [.30, .95, .88], .55);           // city light from below
   panel(.7, .7, [5, 8, 11], [1, 1, 1], 34, 0, .4); panel(.6, .6, [-6, 9, 8], [1, .96, .9], 30, 0, .4);
-  const pm = new THREE.PMREMGenerator(R), rt = pm.fromScene(s, 0, .1, 100, { size: o.size || 512 }); pm.dispose(); s.traverse(q => { if (q.geometry) q.geometry.dispose(); if (q.material) q.material.dispose(); }); return rt.texture;
+  const clear = () => s.traverse(q => { if (q.geometry) q.geometry.dispose(); if (q.material) q.material.dispose(); });
+  if (o.calm) return reflections(R, s, o.size || 512).then(rt => { clear(); return rt.texture; });
+  const pm = new THREE.PMREMGenerator(R), rt = pm.fromScene(s, 0, .1, 100, { size: o.size || 512 }); pm.dispose(); clear(); return rt.texture;
 }

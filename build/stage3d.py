@@ -2,7 +2,7 @@
 # Markup lives in build/k3d/stage.html, the code in build/k3d/src (bundled to assets/k3d/city.js by build/k3d/build.sh).
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = "3"                                   # raise after every rebuild of assets/k3d so browsers fetch the new files
+V = "4"                                   # raise after every rebuild of assets/k3d so browsers fetch the new files
 CSS = (f"k3d/k3d.css?v={V}", f"k3d/renders.css?v={V}")
 JS = (f"k3d/city.js?v={V}",)
 
@@ -29,6 +29,7 @@ def film():
     f = open(os.path.join(HERE, "k3d", "film.html"), encoding="utf-8").read().strip()
     h = re.sub(r'<div data-m="orbit" class="on">.*?</div>\n(?=<div data-m="touch">)', lambda m: f + "\n", stage(), count=1, flags=re.S)
     assert "k3-cta" in h
+    h = h.replace("k3d/film/kiosk-", "k3d/film/open-")  # the home page opens with the first picture of its film
     h = h.replace('class="k3 k3-site" id="k3"', 'class="k3 k3-site k3-film" id="k3" data-reel="1"').replace("https://citypulsekiosks.com/#get-started", "#get-started").replace("https://citypulsekiosks.com/hosts/", "{R}hosts/")
     strip = open(os.path.join(HERE, "k3d", "strip.html"), encoding="utf-8").read().strip()
     return h + strip + "\n"

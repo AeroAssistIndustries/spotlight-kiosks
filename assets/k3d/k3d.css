@@ -1,8 +1,8 @@
 /* CityPulse in 3D: stage, copy, controls and labels */
-.k3{--teal:#22C7B6;--ink:#0F1C2B;--line:rgba(255,255,255,.16);--sub:rgba(255,255,255,.74);--glass:rgba(9,18,29,.62);position:relative;isolation:isolate;overflow:hidden;background:#03070d;color:#fff;height:calc(100vh - var(--head-h,0px));height:calc(100svh - var(--head-h,0px));min-height:500px;max-height:1100px;font-family:"CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.k3{--teal:#22C7B6;--ink:#0F1C2B;--line:rgba(255,255,255,.16);--sub:rgba(255,255,255,.74);--glass:rgba(9,18,29,.86);position:relative;isolation:isolate;overflow:hidden;background:#03070d;color:#fff;height:calc(100vh - var(--head-h,0px));height:calc(100svh - var(--head-h,0px));min-height:500px;max-height:1100px;font-family:"CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 /* on the CityPulse site the words line up with the logo in the header */
-.k3-site{--k3-left:calc(max(0px,(100vw - 1200px)/2) + clamp(20px,4vw,40px))}
-.r3.k3-site{--pad:calc(max(0px,(100vw - 1200px)/2) + clamp(20px,4vw,40px))}
+.k3-site{--k3-left:calc(max(0px,(100vw - var(--max,1200px))/2) + var(--gutter,clamp(20px,4vw,40px)))}
+.r3.k3-site{--pad:calc(max(0px,(100vw - var(--max,1200px))/2) + var(--gutter,clamp(20px,4vw,40px)))}
 .k3 *{box-sizing:border-box}
 .k3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s;outline:0}
 .k3 canvas:active{cursor:grabbing}
@@ -58,7 +58,7 @@
 .k3-sizes button.on{border-color:var(--teal);background:rgba(34,199,182,.18);color:#fff}
 .k3-spec{min-height:5.6em}
 /* control bar */
-.k3-bar{position:absolute;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.k3-bar{position:absolute;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--glass);border:1px solid var(--line);}
 .k3-bar button{position:relative;overflow:hidden;display:flex;align-items:center;gap:9px;min-height:46px;padding:0 19px;border:0;border-radius:999px;background:none;font-size:15.5px;font-weight:600;letter-spacing:-.012em;color:rgba(255,255,255,.82);white-space:nowrap;transition:color .2s,background .25s}
 .k3-bar button:hover{color:#fff;background:rgba(255,255,255,.07)}
 .k3-bar button.on{background:#fff;color:var(--ink)}
@@ -67,7 +67,7 @@
 .k3-bar .k3-play{width:46px;padding:0;justify-content:center}
 .k3-play .b{display:none}.k3-play[aria-pressed=true] .a{display:none}.k3-play[aria-pressed=true] .b{display:block}
 .k3-tog{position:absolute;z-index:5;right:max(2.2vw,16px);top:20px;display:flex;gap:8px}
-.k3-tog button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:15px;font-weight:600;color:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:.2s}
+.k3-tog button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:15px;font-weight:600;color:rgba(255,255,255,.86);transition:.2s}
 .k3-tog button:hover{color:#fff;border-color:rgba(255,255,255,.4)}
 .k3-tog svg{width:18px;height:18px}
 /* labels tied to the scene */
@@ -101,7 +101,7 @@ button.k3-l{pointer-events:auto}
 .k3-film .k3-bar,.k3-film .k3-tog{display:none}
 .k3-film .k3-copy{bottom:0}
 .k3 h1 em{font-style:normal;padding:0 .04em;background:linear-gradient(transparent 64%,rgba(34,199,182,.5) 64%,rgba(34,199,182,.5) 88%,transparent 88%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.k3-pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px!important;padding:8px 15px 8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#f4f6f7!important;font-size:14px!important;font-weight:600;line-height:1.2!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.k3-pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px!important;padding:8px 15px 8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#f4f6f7!important;font-size:14px!important;font-weight:600;line-height:1.2!important}
 .k3-pill i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(34,199,182,.22)}
 .k3-call{margin-top:16px!important;font-size:15px!important}
 .k3-call a{color:#fff;font-weight:650;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
@@ -172,7 +172,7 @@ button.k3-l{pointer-events:auto}
 .k3-film .k3-copy>div[data-m=orbit] .k3-row{position:static;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .k3-film .k3-btn{flex:1 1 0;min-width:0;min-height:50px;padding:0 6px;font-size:14.5px;letter-spacing:-.02em;white-space:nowrap}
 .k3-film .k3-scrim,.k3-film[data-mode] .k3-scrim{background:linear-gradient(180deg,rgba(3,7,13,0),rgba(3,7,13,.74) 42%,rgba(3,7,13,.92))}
-.k3-film .k3-btn.line{background:rgba(6,13,22,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.k3-film .k3-btn.line{background:rgba(6,13,22,.82)}
 .k3-film .k3-call{margin-top:10px!important;font-size:14px!important;text-align:center;max-width:none}
 .k3-film .k3-wait{bottom:150px}
 .k3.k3-film{min-height:500px}
@@ -189,3 +189,35 @@ button.k3-l{pointer-events:auto}
 .k3-l.city b{font-size:16px}.k3-l.city span{font-size:14px}.k3-l.parts b{font-size:15px}.k3-l.sizes b{font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){.k3-copy>div,.k3 canvas,.k3-poster{transition:none}.k3-wait i{animation:none;width:100%}}
+/* the film on the home page, and the still picture with a key, on computers that are not made for live 3D (auto.js decides) */
+.k3-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;opacity:0;transition:opacity .7s;pointer-events:none}
+.k3-playing .k3-vid{opacity:1}
+.k3-reel .k3-poster{object-position:68% 50%}
+.k3-reel canvas,.k3-asks canvas{pointer-events:none}
+.k3 .k3-hold{position:absolute;z-index:6;right:max(2.2vw,16px);bottom:20px;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;display:grid;place-items:center;transition:border-color .2s}
+.k3 .k3-hold[hidden]{display:none}
+.k3 .k3-hold:hover{border-color:#fff}
+.k3-hold svg{width:20px;height:20px}
+.k3-hold .b,.k3-hold.held .a{display:none}.k3-hold.held .b{display:block}
+.k3 .k3-key{position:absolute;z-index:6;right:max(2.2vw,16px);top:20px;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border-radius:999px;border:1px solid rgba(126,235,221,.55);background:var(--glass);color:#fff;font-size:15.5px;font-weight:600;letter-spacing:-.01em;transition:background .2s,border-color .2s}
+.k3 .k3-key:hover{background:rgba(22,42,60,.94);border-color:#7EEBDD}
+.k3-key svg{width:19px;height:19px;fill:none;stroke:#7EEBDD;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.k3-key.busy{pointer-events:none}.k3-key.busy svg{animation:k3turn 1.1s linear infinite}
+@keyframes k3turn{to{transform:rotate(360deg)}}
+.k3.k3-asks .k3-bar{display:flex}.k3.k3-asks .k3-copy .k3-row{display:flex}.k3.k3-asks .k3-copy .k3-flat{display:none}.k3.k3-asks .k3-bar .k3-play{display:none}
+/* wide windows: larger words, and the picture uses the whole width */
+@media (min-width:1300px) and (min-height:521px){
+.k3{max-height:1500px;--h1:clamp(60px,min(5vw,10.4vh),172px)}
+.k3 h1{font-size:var(--h1)}
+.k3-copy{width:min(42vw,calc(560px*var(--u,1)))}
+.k3-film .k3-copy{width:min(44vw,calc(var(--h1)*8.7))}
+.k3-copy p{font-size:calc(19px*var(--u,1))}
+.k3-btn{font-size:calc(16.5px*var(--u,1));min-height:calc(50px*var(--u,1));padding:0 calc(24px*var(--u,1))}
+.k3 .k3-pill{font-size:calc(14px*var(--u,1))!important}.k3 .k3-call{font-size:calc(15.5px*var(--u,1))!important}
+.k3-list button{font-size:calc(17px*var(--u,1));min-height:calc(52px*var(--u,1))}.k3-chips button{font-size:calc(15px*var(--u,1));min-height:calc(42px*var(--u,1))}
+.k3-bar button,.k3-tog button{font-size:calc(15.5px*var(--u,1));min-height:calc(46px*var(--u,1))}
+.k3-strip ul{max-width:calc(980px*var(--u,1))}.k3-strip b{font-size:calc(24px*var(--u,1))}.k3-strip span{font-size:calc(15px*var(--u,1))}.k3-strip{padding-top:calc(26px*var(--u,1));padding-bottom:calc(26px*var(--u,1))}
+}
+/* very wide, flat windows: the whole kiosk stays in the picture; the left side melts into the background */
+@media (min-aspect-ratio:9/4) and (min-width:1500px){.k3-reel .k3-vid,.k3-reel .k3-poster{object-fit:contain;object-position:100% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent calc(100% - 215vh),#000 calc(100% - 215vh + 26vw));mask-image:linear-gradient(90deg,transparent 0,transparent max(0px,calc(100% - 206vh)),#000 calc(max(0px,100% - 206vh) + 20vw))}}
+@media (max-width:559px),(max-width:759px) and (min-height:521px),(max-width:1099px) and (max-aspect-ratio:20/23){.k3-vid,.k3-reel .k3-poster{object-position:50% 50%}.k3-asks .k3-poster{transform:translateY(8%);-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}.k3 .k3-hold{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));right:14px}.k3 .k3-key{top:calc(14px + env(safe-area-inset-top,0px));right:14px;min-height:46px;padding:0 15px 0 12px;font-size:14px}}

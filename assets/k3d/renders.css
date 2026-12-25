@@ -57,3 +57,5 @@
 .r3-b{flex:1 1 100%}
 }
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.r3-room img{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes grow{from{transform:scale(1.14)}to{transform:none}}}}
+/* wide windows */
+@media (min-width:1300px){.r3 h2{font-size:clamp(68px,4.5vw,150px)}.r3 p{font-size:calc(20px*var(--u,1))}.r3-three p{font-size:calc(17.5px*var(--u,1))}.r3-near h2{font-size:clamp(56px,3.8vw,128px)}.r3-cmp{max-width:calc(820px*var(--u,1))}.r3-near{min-height:min(68vw,150vh)}.r3-room img{aspect-ratio:auto;height:min(62vw,108vh)}.r3-five img{aspect-ratio:auto;height:min(56vw,108vh);object-position:50% 60%}.r3-b{font-size:calc(17px*var(--u,1))}}

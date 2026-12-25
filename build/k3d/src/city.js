@@ -47,7 +47,7 @@ void main(){
   gl_FragColor = vec4(haze(col, n, V, .62), 1.);
 }`;
 
-const B_V = COMMON + `attribute vec4 aA, aB; varying vec3 vL, vN, vW, vU; varying vec4 vS; varying vec2 vD; varying vec3 vWave;
+const B_V = COMMON + `attribute vec4 aA, aB; varying vec3 vL, vN, vW, vU; flat varying vec4 vS; flat varying vec2 vD; varying vec3 vWave;
 void main(){
   float s = aA.x, phi = aA.y; float grow = (1. - smoothstep(uOn - 1.0, uOn, s)); grow = grow * grow * (3. - 2. * grow) * (1. - uFlat); float bump = 0.; vWave = vec3(0.);
   for (int i = 0; i < ${NP}; i++) { float d = s - uP[i].x, w = uP[i].z * 1.35; float b = exp(-d * d / (w * w)) * uP[i].y; bump += b; vWave += uPc[i] * b; }
@@ -56,7 +56,7 @@ void main(){
   vec3 w = vec3(0., uCy, 0.) + up * (R - .004 + l.y) + e1 * l.x + e2 * l.z; vL = vec3(l.x, position.y * aB.x, l.z); vN = up * normal.y + e1 * normal.x + e2 * normal.z; vU = up; vW = w; vS = vec4(aB.yz, abs(normal.x) > .5 ? 1. : 0., aB.w); vD = vec2(aA.z, aA.w);
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.); if (grow < .004) gl_Position = vec4(2., 2., 2., 1.);
 }`;
-const B_F = COMMON + HAZE + `varying vec3 vL, vN, vW, vU; varying vec4 vS; varying vec2 vD; varying vec3 vWave;
+const B_F = COMMON + HAZE + `varying vec3 vL, vN, vW, vU; flat varying vec4 vS; flat varying vec2 vD; varying vec3 vWave;
 void main(){
   vec3 N = normalize(vN), V = normalize(cameraPosition - vW), up = normalize(vU); float seed = vS.x, tint = vS.y, H = vS.w; vec3 col; float day = max(dot(N, uSun), 0.) * uDay;
   float fres = pow(max(1. - max(dot(N, V), 0.), 1e-5), 4.);
@@ -67,13 +67,14 @@ void main(){
     float win = smoothstep(.12 - e * .4, .12 + e, f.x) * (1. - smoothstep(.88 - e, .88 + e * .4, f.x)) * smoothstep(.20 - e * .4, .20 + e, f.y) * (1. - smoothstep(.84 - e, .84 + e * .4, f.y));
     float r = h2(c + seed * 73.1 + vS.z * 17.), row = step(.90, h2(vec2(c.y, seed * 31.))), tw = h2(c + floor(uT * .11 + r * 9.) * .37 + seed); float occ = mix(.10, .62, h1(seed * 47.)); float lit = max(step(1. - occ * .74, r), row * step(.25, r)) * step(.08, tw); float br = .26 + 1.5 * pow(h2(c.yx + seed * 5.3), 3.);
     vec3 warm = mix(vec3(1.0, .70, .40), vec3(1.0, .84, .62), h1(seed * 7.)), cool = vec3(.62, .86, 1.0), teal = vec3(.18, .92, .80); vec3 wc = mix(warm, cool, step(.70, fract(tint * 7.3))); wc = mix(wc, teal, step(.955, r));
-    float pat = mix(win * lit * br, occ * .21, smoothstep(.30, .85, a));
+    // windows a few pixels wide would sparkle: as they get small their light goes over into an even glow, livelier by groups of rooms than by single ones
+    float gr = h2(floor(c / vec2(3., 4.)) + seed * 19.7), even = occ * (.115 + .19 * gr * gr); float pat = mix(win * lit * br, even, smoothstep(.20, .60, a));
     vec3 body = vec3(.0062, .0115, .0200) * (.50 + .9 * y / max(H, .01)); body += vec3(.020, .040, .058) * max(dot(N, normalize(vec3(-.55, .35, .60))), 0.) * .60; body += vec3(.06, .15, .20) * fres * .26;
     col = body + wc * pat * .95 * (1. - .35 * uDay) + mix(vec3(.10, .44, .40), vec3(.55, .34, .17), step(.5, h1(seed * 3.))) * exp(-y * 27.) * .24;
-    float crown = smoothstep(H - .0095, H - .0070, y) * step(.80, h1(seed * 13.)); vec3 cc = mix(vec3(.10, 1.0, .86), mix(vec3(1.2, .80, .38), vec3(.95, .98, 1.), step(.6, h1(seed * 29.))), step(.5, h1(seed * 17.))); col += cc * crown * 1.15 * min(1., .012 / max(fwidth(y), 1e-5));
+    float fy = fwidth(vL.y) + 1e-5, crown = smoothstep(H - .0088 - fy * 1.5, H - .0070 - fy * .3, y) * step(.86, h1(seed * 13.)); vec3 cc = mix(vec3(.10, 1.0, .86), mix(vec3(1.2, .80, .38), vec3(.95, .98, 1.), step(.6, h1(seed * 29.))), step(.5, h1(seed * 17.))); col += cc * crown * .95 * min(1., .0062 / fy);
     col += wv * (.10 + win * .95 + smoothstep(.0, 1., y / max(H, .01)) * .28); col += vec3(.115, .108, .104) * vec3(2.1, 1.02, .50) * day * 3.0 * (.45 + .55 * smoothstep(0., .8, y / max(H, .01))) * (1. - .5 * win) + vec3(2.4, 1.15, .52) * win * day * .75;
   } else {
-    float e = min(vD.x * .5 - abs(vL.x), vD.y * .5 - abs(vL.z)), pw = fwidth(e) + 1e-5; float ed = (1. - smoothstep(.0035, .0035 + pw * 1.2, e)) * min(1., .006 / pw);
+    float e = min(vD.x * .5 - abs(vL.x), vD.y * .5 - abs(vL.z)), pw = fwidth(e) + 1e-5; float ed = (1. - smoothstep(.0035, .0035 + pw * 1.6, e)) * min(1., .0045 / pw);
     col = vec3(.0072, .0128, .0205) + vec3(.02, .04, .055) * fres * .5; col += mix(vec3(.05, .52, .46), vec3(.10, .15, .20), step(.36, tint)) * ed * .55 + clamp(vWave, 0., 4.) * (.20 + ed * 1.5); col += vec3(.115, .108, .104) * vec3(2.1, 1.02, .50) * day * 2.2;
     float bc = step(.93, seed) * (1. - smoothstep(.004, .010, length(vL.xz))) * step(.25, H); col += vec3(2.6, .30, .16) * bc * (.35 + .65 * step(.5, fract(uT * .6 + seed * 9.)));
   }

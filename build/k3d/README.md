@@ -12,3 +12,28 @@ Every file the browser loads is in `assets/k3d/`. Nothing comes from another ser
 ## A link with a customer's name in it
 
 `/kiosk/?b=Magnolia%20Pizza%20Co.&k=Pizza%20by%20the%20slice` opens with that name on the card and on the ring. `b` is the business, `k` is what they do.
+
+## Which computers get what (December 2026)
+
+`assets/k3d/city.js` is small (5 KB) and only decides; `stage.js` is the 3D itself (0.7 MB) and is read when it is used.
+
+| Page | Strong graphics | Every other computer and phone |
+| --- | --- | --- |
+| Home | live 3D by itself | the same scene as a film (`assets/k3d/film/home-*.mp4`), sharp still picture first |
+| /kiosk/, /test-the-kiosk/ | live 3D by itself | still picture with a key "Start it in 3D"; any view button starts it too |
+
+Add `?3d=0`, `?3d=1` or `?3d=2` to an address to see each of the three. Started by hand, the stage gets ready in small
+steps, draws at most 30 pictures a second, rests when nobody touches it, and draws one last picture at full sharpness.
+
+### Making the film again
+
+```
+python3 capture/film.py http://127.0.0.1:8822/ /tmp/wide 1920 970 1.33334       # 912 pictures, 2560 wide
+python3 capture/film.py http://127.0.0.1:8822/ /tmp/phone 390 844 2.76924       # 1080 wide
+bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-2560.mp4 2560 1190 28
+bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-1600.mp4 1600 744 25
+bash capture/film_join.sh /tmp/phone ../../assets/k3d/film/home-phone.mp4 1080 2124 31
+PICK=898 python3 capture/film.py ... /tmp/open 1920 970 2                      # the opening picture, 3840 wide
+```
+
+Afterwards raise `V` in `build/stage3d.py` and `CITYPULSE_3D` in the WordPress theme's `functions.php`.

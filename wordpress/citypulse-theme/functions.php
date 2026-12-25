@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.5.1' );
+define( 'CITYPULSE_VERSION', '1.5.2' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -28,8 +28,8 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	$v   = CITYPULSE_VERSION;
 	$uri = get_theme_file_uri( 'assets/' );
-	wp_enqueue_style( 'citypulse-fonts', 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap', array(), null );
-	wp_enqueue_style( 'citypulse', $uri . 'styles.css', array( 'citypulse-fonts' ), $v );
+
+	wp_enqueue_style( 'citypulse', $uri . 'styles.css', array(), $v );
 
 	wp_enqueue_script( 'citypulse-pricing', $uri . 'pricing.js', array(), $v, false );
 	wp_enqueue_script( 'citypulse-qr', $uri . 'vendor/qrcode-generator.js', array(), $v, true );
@@ -68,6 +68,9 @@ add_action( 'wp_head', function () {
 		echo "<meta property=\"og:site_name\" content=\"CityPulse Kiosks\">\n";
 		echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n";
 	}
+	foreach ( array( 'bricolage', 'instrument' ) as $font ) { // the two fonts of the first screen, together with the page itself
+		echo '<link rel="preload" href="' . esc_url( $uri . 'fonts/' . $font . '.woff2' ) . "\" as=\"font\" type=\"font/woff2\" crossorigin>\n";
+	}
 	echo "<meta name=\"theme-color\" content=\"#0F1C2B\">\n";
 	if ( ! has_site_icon() ) {
 		echo '<link rel="icon" href="' . esc_url( $uri . 'favicon.svg' ) . "\" type=\"image/svg+xml\">\n";
@@ -90,6 +93,25 @@ add_filter( 'the_content', 'citypulse_resolve_tokens', 99 );
 add_filter( 'run_wptexturize', function ( $run ) {
 	return is_page() ? false : $run;
 } );
+
+/** The 3D kiosk's first picture and file version. The page content names the files of the day it was written; on output the theme puts in
+    today's: the opening picture of the film, in the size the window needs, and the number that makes browsers fetch matching files. */
+define( 'CITYPULSE_3D', '4' );
+add_filter( 'the_content', function ( $c ) {
+	if ( false === strpos( $c, 'id="k3"' ) ) {
+		return $c;
+	}
+	$c = (string) preg_replace( '/(id="k3"[^>]*? data-v=")\d+"/', '${1}' . CITYPULSE_3D . '"', $c );
+	if ( false !== strpos( $c, '/k3d/film/' ) ) {
+		return $c;
+	}
+	$b   = 'https://kiosk.citypulsekiosks.com/assets/k3d/film/' . ( false !== strpos( $c, 'k3-film' ) ? 'open-' : 'kiosk-' ); // the home page film, or the kiosk page's own view
+	$pic = '<picture><source media="(max-width:559px),(max-width:759px) and (min-height:521px),(max-width:1099px) and (max-aspect-ratio:20/23)" type="image/avif" srcset="' . $b . 'phone-1080.avif 1080w, ' . $b . 'phone-1620.avif 1620w" sizes="100vw">'
+		. '<source type="image/avif" srcset="' . $b . '1600.avif 1600w, ' . $b . '2560.avif 2560w, ' . $b . '3840.avif 3840w" sizes="max(100vw,215vh)">'
+		. '<img class="k3-poster" src="' . $b . '2560.jpg" width="2560" height="1190" alt="A CityPulse kiosk standing on a small glowing city planet at night" fetchpriority="high"></picture>';
+	$new = preg_replace( '/<picture><source media="\(max-width:559px\)[^>]*><img class="k3-poster"[^>]*><\/picture>/', $pic, $c, 1 );
+	return is_string( $new ) ? $new : $c;
+}, 21 );
 
 /** Path of the current request relative to the site root, e.g. "advertise/" or "venues/hotels/". */
 function citypulse_current_path() {

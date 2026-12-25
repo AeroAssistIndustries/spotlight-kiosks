@@ -470,6 +470,10 @@ ${lines.map((l, i) => `<text x="90" y="${(tall ? 200 : 380) + i * fs * 1.08}" fo
 
   if (reduce || !("IntersectionObserver" in window)) return;
 
+  // A part of the page only moves while it can be seen (see .asleep in styles.css).
+  var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("asleep", !e.isIntersecting); }); }, { rootMargin: "40px 0px" });
+  document.querySelectorAll("main > *, .site-footer").forEach(function (p) { seen.observe(p); });
+
   // Reveal sections as they scroll in. Only things below the first screen start hidden.
   var sel = [".section-head", ".demo-head", ".tools > *", ".concepts > *", ".price-cards > *", ".step-list > *",
     ".jump-grid > *", ".usmap", ".faq-list", ".co-grid", ".paths > *", ".tabs", ".cta-inner", ".hero-photo",
