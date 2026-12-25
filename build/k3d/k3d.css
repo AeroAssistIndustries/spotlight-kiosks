@@ -112,7 +112,7 @@ button.k3-l{pointer-events:auto}
 .k3-strip b{display:block;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff}
 .k3-strip span{font-size:14px;line-height:1.35;color:rgba(255,255,255,.72)}
 .k3-strip .cp-p{font:inherit;color:inherit;letter-spacing:inherit;display:inline;margin:0}
-.k3-strip .cp-badge{margin-left:4px;font-size:10.5px;color:#fff}
+.k3-strip .cp-badge{margin-left:4px;font-size:11.5px;color:#fff}
 /* a phone on its side */
 @media (max-height:520px){
 .k3{height:100vh;height:100svh;min-height:340px}
@@ -221,4 +221,9 @@ button.k3-l{pointer-events:auto}
 }
 /* very wide, flat windows: the whole kiosk stays in the picture; the left side melts into the background */
 @media (min-aspect-ratio:9/4) and (min-width:1500px){.k3-reel .k3-vid,.k3-reel .k3-poster{object-fit:contain;object-position:100% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent calc(100% - 215vh),#000 calc(100% - 215vh + 26vw));mask-image:linear-gradient(90deg,transparent 0,transparent max(0px,calc(100% - 206vh)),#000 calc(max(0px,100% - 206vh) + 20vw))}}
-@media (max-width:559px),(max-width:759px) and (min-height:521px),(max-width:1099px) and (max-aspect-ratio:20/23){.k3-vid,.k3-reel .k3-poster{object-position:50% 50%}.k3-asks .k3-poster{transform:translateY(8%);-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}.k3 .k3-hold{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));right:14px}.k3 .k3-key{top:calc(14px + env(safe-area-inset-top,0px));right:14px;min-height:46px;padding:0 15px 0 12px;font-size:14px}}
+@media (max-width:559px),(max-width:759px) and (min-height:521px),(max-width:1099px) and (max-aspect-ratio:20/23){.k3-vid,.k3-reel .k3-poster{object-position:50% 50%}.k3-off:not(.k3-reel) .k3-poster{transform:translateY(8%);-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}.k3 .k3-hold{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));right:14px}.k3 .k3-key{top:calc(14px + env(safe-area-inset-top,0px));right:14px;min-height:46px;padding:0 15px 0 12px;font-size:14px}}
+/* tablets held upright: the tall picture and film are shown whole and melt into the dark at the sides, so the kiosk stands between the headline and the buttons */
+@media (min-width:560px) and (max-width:1099px) and (max-aspect-ratio:20/23){.k3-reel{--pw:calc((100svh - var(--head-h,0px))*.2542)}.k3-reel .k3-vid,.k3-reel .k3-poster{object-fit:contain;object-position:50% 100%;-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - var(--pw)),#000 calc(50% - var(--pw)*.5),#000 calc(50% + var(--pw)*.5),transparent calc(50% + var(--pw)));mask-image:linear-gradient(90deg,transparent calc(50% - var(--pw)),#000 calc(50% - var(--pw)*.5),#000 calc(50% + var(--pw)*.5),transparent calc(50% + var(--pw)))}}
+/* phones held sideways: the home opening keeps to one screen with the headline, both buttons side by side and the phone number */
+@media (max-height:520px){.k3.k3-film{height:calc(100vh - var(--head-h,0px));height:calc(100svh - var(--head-h,0px));min-height:290px}.k3-film .k3-pill,.k3-film .k3-lede{display:none}.k3-film .k3-copy .k3-row{flex-wrap:nowrap;margin-top:16px}.k3-film .k3-btn{white-space:nowrap}.k3-film .k3-call{margin-top:10px!important}}
+@media (max-height:520px){.k3-l.sizes span{display:none}}

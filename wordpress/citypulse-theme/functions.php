@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.5.7' );
+define( 'CITYPULSE_VERSION', '1.5.8' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -96,19 +96,20 @@ add_filter( 'run_wptexturize', function ( $run ) {
 
 /** The 3D kiosk's first picture and file version. The page content names the files of the day it was written; on output the theme puts in
     today's: the opening picture of the film, in the size the window needs, and the number that makes browsers fetch matching files. */
-define( 'CITYPULSE_3D', '5' );
+define( 'CITYPULSE_3D', '6' );
 add_filter( 'the_content', function ( $c ) {
 	if ( false === strpos( $c, 'id="k3"' ) ) {
 		return $c;
 	}
 	$c = (string) preg_replace( '/(id="k3"[^>]*? data-v=")\d+"/', '${1}' . CITYPULSE_3D . '"', $c );
+	$q = '?v=' . CITYPULSE_3D;
 	if ( false !== strpos( $c, '/k3d/film/' ) ) {
-		return $c;
+		return (string) preg_replace( '/(\/k3d\/film\/[a-z0-9-]+\.(?:avif|jpg))(?:\?v=\d+)?/', '${1}' . $q, $c ); // these pages name the pictures themselves
 	}
 	$b   = 'https://kiosk.citypulsekiosks.com/assets/k3d/film/' . ( false !== strpos( $c, 'k3-film' ) ? 'open-' : 'kiosk-' ); // the home page film, or the kiosk page's own view
-	$pic = '<picture><source media="(max-width:559px),(max-width:759px) and (min-height:521px),(max-width:1099px) and (max-aspect-ratio:20/23)" type="image/avif" srcset="' . $b . 'phone-1080.avif 1080w, ' . $b . 'phone-1620.avif 1620w" sizes="100vw">'
-		. '<source type="image/avif" srcset="' . $b . '1600.avif 1600w, ' . $b . '2560.avif 2560w, ' . $b . '3840.avif 3840w" sizes="max(100vw,215vh)">'
-		. '<img class="k3-poster" src="' . $b . '2560.jpg" width="2560" height="1190" alt="A CityPulse kiosk standing on a small glowing city planet at night" fetchpriority="high"></picture>';
+	$pic = '<picture><source media="(max-width:559px),(max-width:759px) and (min-height:521px),(max-width:1099px) and (max-aspect-ratio:20/23)" type="image/avif" srcset="' . $b . 'phone-1080.avif' . $q . ' 1080w, ' . $b . 'phone-1620.avif' . $q . ' 1620w" sizes="100vw">'
+		. '<source type="image/avif" srcset="' . $b . '1600.avif' . $q . ' 1600w, ' . $b . '2560.avif' . $q . ' 2560w, ' . $b . '3840.avif' . $q . ' 3840w" sizes="max(100vw,215vh)">'
+		. '<img class="k3-poster" src="' . $b . '2560.jpg' . $q . '" width="2560" height="1190" alt="A CityPulse kiosk standing on a small glowing city planet at night" fetchpriority="high"></picture>';
 	$new = preg_replace( '/<picture><source media="\(max-width:559px\)[^>]*><img [^>]*class="k3-poster"[^>]*><\/picture>/', $pic, $c, 1 );
 	return is_string( $new ) ? $new : $c;
 }, 21 );

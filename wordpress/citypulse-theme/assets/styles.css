@@ -208,6 +208,7 @@ p{margin:0}
 .moment dt{font-size:calc(14px*var(--u,1));color:var(--muted)}
 .moment dd{margin:0 0 14px;font:700 calc(20px*var(--u,1))/1.25 var(--display)}
 .moment dd:last-child{margin:0}
+@media (min-width:901px) and (max-width:1180px){.page-hero .moment{padding:20px;gap:18px}.page-hero .moment .mini{width:116px}.page-hero .moment dd{font-size:calc(17px*var(--u,1))}}
 
 /* mini kiosk (static illustration) */
 .mini{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 14px 18px rgba(15,28,43,.18))}
@@ -577,6 +578,7 @@ a.card:hover{border-color:var(--ink)}
   .faq-grid>div:first-child,.studio-preview,.toc,.planner-steps{position:static}
   .planner-steps{display:flex;gap:8px;overflow-x:auto}
   .planner-steps li{border:0;white-space:nowrap}
+  @media (max-width:560px){.planner-steps{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;overflow:visible}.planner-steps li{padding:8px 0;gap:10px}}
   .demo-grid{grid-template-columns:1fr}
   .cards,.tools,.placements,.contact-cards{grid-template-columns:1fr 1fr}
   .cards.four{grid-template-columns:1fr 1fr}
@@ -2094,7 +2096,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #0F1C2B !imp
   .tk-sizepick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
   .tk-sizepick button{min-width:0;padding:10px 6px;align-items:center;text-align:center}
   .tk-sizepick button b{font-size:calc(17px*var(--u,1))}
-  .tk-sizepick button span{font-size:calc(11px*var(--u,1))}
+  .tk-sizepick button span{font-size:calc(11.5px*var(--u,1));letter-spacing:-.02em}
   .tk-scene{display:flex}
   .tk-scene button{flex:1;padding:10px 6px;font-size:calc(13px*var(--u,1))}
   .tk-room{height:460px}
@@ -2121,7 +2123,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #0F1C2B !imp
 .try-band{position:relative;overflow:hidden;color:#fff;background:radial-gradient(55% 80% at 85% 50%,rgba(34,199,182,.2),transparent 70%),linear-gradient(180deg,#0b1724,#0F1C2B);padding:clamp(56px,7vw,96px) 0}
 .try-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
 .try-band h2{font:800 clamp(36px,4.6vw,60px)/1 var(--display);letter-spacing:-.03em;margin:0}
-.try-band .eyebrow{color:var(--lamp)}
+.try-band .eyebrow{color:var(--lamp);margin-bottom:20px}
 .try-copy>p{color:#cdd8e2;font-size:clamp(17px,1.4vw,19px);max-width:34em;margin:16px 0 0}
 .try-points{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
 .try-points li{display:flex;gap:10px;align-items:center;color:#e3ebf2;font-weight:500}
@@ -2140,7 +2142,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #0F1C2B !imp
 /* Host band */
 .host-band{background:var(--lamp);color:var(--ink);padding:clamp(44px,6vw,72px) 0}
 .host-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:center}
-.host-band .eyebrow{color:#0a4f48}
+.host-band .eyebrow{color:#0a4f48;margin-bottom:20px}
 .host-band .eyebrow::before{background:var(--ink);box-shadow:0 0 0 4px rgba(15,28,43,.15)}
 .host-band h2{font:800 clamp(28px,3.4vw,44px)/1.05 var(--display);letter-spacing:-.025em;margin:0}
 .host-band p{margin:14px 0 0;font-size:calc(17px*var(--u,1));max-width:36em;color:#0d2a2a}
