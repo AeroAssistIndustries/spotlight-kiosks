@@ -11,7 +11,7 @@ Every file the browser loads is in `assets/k3d/`. Nothing comes from another ser
 
 ## A link with a customer's name in it
 
-`/kiosk/?b=Magnolia%20Pizza%20Co.&k=Pizza%20by%20the%20slice` opens with that name on the card and on the ring. `b` is the business, `k` is what they do.
+`/kiosk/?b=Magnolia%20Pizza%20Co.&k=Pizza%20by%20the%20slice` opens with that name on the kiosk's ad card. `b` is the business, `k` is what they do.
 
 ## Which computers get what (December 2026)
 

@@ -82,23 +82,28 @@ void main(){
   gl_FragColor = vec4(haze(col, up, V, mix(.30, .10, clamp(vL.y * 3., 0., 1.)) + .06 * uDay), 1.);
 }`;
 
-const SKY_F = `precision highp float; uniform vec3 uSunV, uAtmo; uniform float uDay, uRise, uCy, uWarm; varying vec3 vD;
+const SKY_F = `precision highp float; uniform vec3 uSunV, uAtmo; uniform float uDay, uRise, uCy, uWarm, uNeb; varying vec3 vD;
+float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1., 0.)), f.x), mix(h21(i + vec2(0., 1.)), h21(i + vec2(1., 1.)), f.x), f.y); }
 void main(){ vec3 rd = normalize(vD), oc = cameraPosition - vec3(0., uCy, 0.); float b = dot(oc, rd), cl = b < 0. ? sqrt(max(dot(oc, oc) - b * b, 0.)) : length(oc); float alt = max(cl - ${R.toFixed(3)}, 0.); float sun = max(dot(rd, uSunV), 0.);
   vec3 col = mix(vec3(.0016, .0034, .0074), vec3(.0036, .0092, .0170), exp(-alt * .55)); float az = pow(max(dot(normalize(rd.xz + 1e-4), normalize(uSunV.xz + 1e-4)), 0.), 5.);
   col += uAtmo * (exp(-alt * 9.) * (.85 + .5 * uDay) + exp(-alt * 2.4) * (.10 + .12 * uDay)); col += vec3(1.05, .50, .24) * (exp(-alt * mix(13., 4.2, uDay)) * (.42 * uWarm + .95 * uDay) + exp(-alt * mix(2.6, 1.5, uDay)) * (.012 * uWarm + .085 * uDay)) * az * uRise; col += vec3(1., .80, .55) * (pow(sun, 2600.) * (10. * uWarm + 13. * uDay) + pow(sun, 260.) * .42 * uDay + pow(sun, 34.) * (.16 * uWarm + .34 * uDay)) * uRise * smoothstep(-.02, .06, cl - ${R.toFixed(3)});
+  if (uNeb > 0.) { // a faint band of far light across the night sky
+    float d = dot(rd, vec3(.397, -.859, -.323)); vec2 q = vec2(dot(rd, vec3(.787, .5, -.361)), d * 2.) * 3.6; float n = vn(q * 1.3 + 3.1) * .62 + vn(q * 3.4 - 1.7) * .38, m = vn(q * .7 + 9.4);
+    float band = exp(-d * d * 17.) * smoothstep(.30, .86, n) * (.55 + .45 * m) + exp(-d * d * 3.2) * .07; col += mix(vec3(.008, .030, .046), vec3(.022, .018, .052), smoothstep(.40, .85, m)) * band * .8 * uNeb * (1. - uDay) * smoothstep(.04, .8, alt); }
   gl_FragColor = vec4(col, 1.); }`;
 
 export class City {
   constructor(scene, opts = {}) {
     const small = !!opts.small; this.root = new THREE.Group(); scene.add(this.root);
-    const U = this.U = { uT: { value: 0 }, uOn: { value: 0 }, uFlat: { value: 0 }, uDay: { value: 0 }, uAlive: { value: 1 }, uSun: { value: new THREE.Vector3(.7, -.12, -.7).normalize() }, uSunV: { value: new THREE.Vector3(-.2, -.12, -.97).normalize() }, uWarm: { value: 1 }, uGlow: { value: new THREE.Color(.35, .75, .85) }, uAtmo: { value: new THREE.Color(.030, .205, .235) },
+    const U = this.U = { uT: { value: 0 }, uOn: { value: 0 }, uFlat: { value: 0 }, uDay: { value: 0 }, uAlive: { value: 1 }, uSun: { value: new THREE.Vector3(.7, -.12, -.7).normalize() }, uSunV: { value: new THREE.Vector3(-.2, -.12, -.97).normalize() }, uWarm: { value: 1 }, uNeb: { value: 1 }, uGlow: { value: new THREE.Color(.35, .75, .85) }, uAtmo: { value: new THREE.Color(.030, .205, .235) },
       uP: { value: Array.from({ length: NP }, () => new THREE.Vector4(-9, 0, .3, 0)) }, uPc: { value: Array.from({ length: NP }, () => new THREE.Color(.1, 1, .85)) }, uRg: { value: 0 }, uRmax: { value: 9 }, uRise: { value: 1 }, uCy: { value: CY }, uRings: { value: new THREE.Vector4(walkS(5), walkS(10), walkS(20), walkS(30)) } };
     this.pulses = Array.from({ length: NP }, () => ({ t: -99, v: 2.4, k: 0, w: .3 })); this.pi = 0; this.time = 0;
     // ground, with the top cut away for the plaza
     const g = new THREE.SphereGeometry(R, small ? 120 : 176, small ? 60 : 84, 0, TAU, TH0, 2.25 - TH0); this.ground = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: GROUND_V, fragmentShader: GROUND_F, uniforms: U })); this.ground.position.copy(C); this.ground.renderOrder = 2; this.root.add(this.ground);
     this.buildings(small);
     const sky = this.sky = new THREE.Mesh(new THREE.SphereGeometry(60, 40, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: U, vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: SKY_F })); sky.frustumCulled = false; sky.renderOrder = 3; scene.add(sky); // drawn last of the solid things, so only the sky you can see is worked out
-    this.stars(scene, small ? 700 : 1300);
+    this.stars(scene, small ? 700 : 1300); this.still = !!opts.still; this.meteor(scene);
   }
   buildings(small) {
     const r = rng(20261224), a = [], b = [], rings = small ? 13 : 15;
@@ -121,7 +126,7 @@ export class City {
     this.towers = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: B_V, fragmentShader: B_F, uniforms: this.U })); this.towers.frustumCulled = false; this.towers.renderOrder = 1; this.root.add(this.towers); this.count = g.instanceCount;
   }
   /* only the towers this camera can see, nearest first: hidden walls are then never painted */
-  view(cam, force) {
+  view(cam, force) { this.cam = cam;
     const p = cam.position, cy = this.U.uCy.value, e = cam.matrixWorld.elements, L = this.last || (this.last = { x: 9e9 }); const moved = Math.abs(p.x - L.x) + Math.abs(p.y - L.y) + Math.abs(p.z - L.z) + Math.abs(cy - L.cy) + 6 * (Math.abs(e[8] - L.a) + Math.abs(e[9] - L.b) + Math.abs(e[10] - L.c)) + Math.abs(cam.fov - L.f) * .1 + Math.abs(cam.projectionMatrix.elements[8] - L.o) * 2; if (!force && moved < .22) return;
     Object.assign(L, { x: p.x, y: p.y, z: p.z, cy, a: e[8], b: e[9], c: e[10], f: cam.fov, o: cam.projectionMatrix.elements[8] }); const F = this.fr || (this.fr = new THREE.Frustum()), M = this.mx || (this.mx = new THREE.Matrix4()); F.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const pl = F.planes, n = this.total, at = this.at, D = this.dist, on = []; const cx = p.x, cY = p.y - cy, cz = p.z, cl = Math.hypot(cx, cY, cz), hor = Math.max(-1, Math.min(1, R / cl)), ch = Math.acos(hor);
     for (let i = 0; i < n; i++) { const x = at[i * 3], y = at[i * 3 + 1], z = at[i * 3 + 2], q = Math.hypot(x, y, z), h = this.sB[i * 4]; if (Math.acos(Math.max(-1, Math.min(1, (x * cx + y * cY + z * cz) / (q * cl)))) > ch + Math.acos(R / (R + h * 1.7)) + .06) continue; let ok = true; const wy = y + cy; for (let k = 0; k < 4 && ok; k++) { const v = pl[k]; ok = v.normal.x * x + v.normal.y * wy + v.normal.z * z + v.constant > -(h + .55); } if (!ok) continue; D[i] = (x - cx) * (x - cx) + (y - cY) * (y - cY) + (z - cz) * (z - cz); on.push(i); }
@@ -130,13 +135,27 @@ export class City {
   stars(scene, n) {
     const r = rng(77), p = new Float32Array(n * 3), k = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const y = r() * 1.5 - .5, a = r() * TAU, q = Math.sqrt(Math.max(0, 1 - Math.min(1, y * y))); p.set([q * Math.cos(a) * 50, y * 50, q * Math.sin(a) * 50], i * 3); k.set([Math.pow(r(), 5), r()], i * 2); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('k', new THREE.BufferAttribute(k, 2)); this.uStar = { uT: this.U.uT, uPx: { value: 1 }, uK: { value: 1 } };
-    this.star = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: this.uStar, vertexShader: 'attribute vec2 k; uniform float uT, uPx; varying float b; void main(){ vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; float tw = .72 + .28 * sin(uT * (.6 + k.y * 2.2) + k.y * 60.); b = (.10 + .95 * k.x) * tw; gl_PointSize = (1.05 + 2.1 * k.x) * uPx; }', fragmentShader: 'uniform float uK; varying float b; void main(){ float d = length(gl_PointCoord - .5); float a = (1. - smoothstep(.08, .5, d)); gl_FragColor = vec4(vec3(.82, .92, 1.) * a * b * uK, 1.); }' })); this.star.frustumCulled = false; this.star.renderOrder = -9; scene.add(this.star);
+    this.star = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: this.uStar, vertexShader: 'attribute vec2 k; uniform float uT, uPx; varying float b; varying vec3 c; void main(){ float h = fract(k.y * 17.31); c = h > .86 ? vec3(1., .84, .66) : h < .2 ? vec3(.66, .80, 1.) : vec3(.82, .92, 1.); vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; float tw = .72 + .28 * sin(uT * (.6 + k.y * 2.2) + k.y * 60.); b = (.10 + .95 * k.x) * tw; gl_PointSize = (1.05 + 2.1 * k.x) * uPx; }', fragmentShader: 'uniform float uK; varying float b; varying vec3 c; void main(){ float d = length(gl_PointCoord - .5); float a = (1. - smoothstep(.08, .5, d)); gl_FragColor = vec4(c * a * b * uK, 1.); }' })); this.star.frustumCulled = false; this.star.renderOrder = -9; scene.add(this.star);
+  }
+  // now and then a shooting star crosses the part of the sky the visitor is looking at
+  meteor(scene) {
+    const g = new THREE.BufferGeometry(); this.metP = new Float32Array(9); g.setAttribute('position', new THREE.BufferAttribute(this.metP, 3)); g.setAttribute('a', new THREE.BufferAttribute(new Float32Array([1, 1, 0]), 1)); this.uMet = { uK: { value: 0 } };
+    this.met = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: this.uMet, vertexShader: 'attribute float a; varying float v; void main(){ v = a; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: 'uniform float uK; varying float v; void main(){ gl_FragColor = vec4(vec3(.80, .95, 1.) * v * v * v * uK, 1.); }' }));
+    this.met.frustumCulled = false; this.met.renderOrder = -8; this.met.visible = false; scene.add(this.met); this.metT = -1; this.metWait = 5 + Math.random() * 5; this.metA = new THREE.Vector3(); this.metD = new THREE.Vector3();
+  }
+  meteorStep(dt) {
+    const cam = this.cam; if (!this.met || !cam || this.still) return;
+    if (this.metT < 0) { this.metWait -= dt; if (this.metWait > 0 || this.U.uDay.value > .3) return; this.metWait = 7 + Math.random() * 11; const e = cam.matrixWorld.elements, rt = new THREE.Vector3(e[0], e[1], e[2]), up = new THREE.Vector3(e[4], e[5], e[6]), f = new THREE.Vector3(-e[8], -e[9], -e[10]), s = Math.random() < .5 ? -1 : 1, tv = Math.tan(cam.fov * Math.PI / 360);
+      this.metA.copy(f).addScaledVector(rt, -s * tv * cam.aspect * (.15 + Math.random() * .6)).addScaledVector(up, tv * (.30 + Math.random() * .55)).normalize(); this.metD.copy(rt).multiplyScalar(s).addScaledVector(up, -.22 - Math.random() * .3).normalize(); this.metL = tv * (.55 + Math.random() * .5); this.metT = 0; this.met.visible = true; }
+    this.metT += dt / .85; const t = this.metT; if (t >= 1) { this.metT = -1; this.met.visible = false; return; }
+    const R_ = 50, h = this.metA.clone().addScaledVector(this.metD, this.metL * t).normalize(), q = this.metA.clone().addScaledVector(this.metD, this.metL * Math.max(0, t - .34)).normalize(), w = new THREE.Vector3().crossVectors(h, this.metD).normalize().multiplyScalar(.045), p = this.metP;
+    p[0] = h.x * R_ + w.x; p[1] = h.y * R_ + w.y; p[2] = h.z * R_ + w.z; p[3] = h.x * R_ - w.x; p[4] = h.y * R_ - w.y; p[5] = h.z * R_ - w.z; p[6] = q.x * R_; p[7] = q.y * R_; p[8] = q.z * R_; this.met.geometry.attributes.position.needsUpdate = true; this.uMet.uK.value = 3.2 * Math.sin(Math.PI * Math.min(1, t)) * (1 - this.U.uDay.value);
   }
   drop(y) { this.dropY = y; this.ground.position.y = CY - y; this.U.uCy.value = CY - y; }
   /* a wave of light that leaves the plaza and rolls over the horizon */
   pulse(o = {}) { const i = this.pi = (this.pi + 1) % NP, p = this.pulses[i]; p.t = this.time - (o.delay ? -o.delay : 0); p.v = o.v || 2.5; p.k = o.k || 1; p.w = o.w || .30; p.s0 = o.s0 || -.55; this.U.uPc.value[i].copy(o.color || new THREE.Color(.10, 1.0, .85)); }
   update(dt) {
-    this.time += dt; this.U.uT.value = this.time;
+    this.time += dt; this.U.uT.value = this.time; this.meteorStep(dt);
     this.pulses.forEach((p, i) => { const a = this.time - p.t, u = this.U.uP.value[i]; if (a < 0 || a > 4.2 || p.k <= 0) { u.y = 0; u.x = -9; return; } u.x = p.s0 + p.v * a; u.y = p.k * Math.pow(1 - a / 4.2, 1.35) * sm(0, .12, a); u.z = p.w * (1 + a * .28); });
   }
 }
