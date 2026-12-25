@@ -40,9 +40,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'citypulse-checkout', $uri . 'checkout.js', array( 'citypulse-integrations' ), $v, true );
 	wp_enqueue_script( 'citypulse-site', $uri . 'site.js', array( 'citypulse-integrations' ), $v, true );
 	if ( is_page( array( 'kiosk', 'test-the-kiosk' ) ) ) { // the 3D kiosk
-		wp_enqueue_style( 'citypulse-3d', $uri . 'k3d/k3d.css', array( 'citypulse' ), $v );
-		wp_enqueue_style( 'citypulse-renders', $uri . 'k3d/renders.css', array( 'citypulse-3d' ), $v );
-		wp_enqueue_script( 'citypulse-3d', $uri . 'k3d/city.js', array(), $v, true );
+		wp_enqueue_style( 'citypulse-3d', 'https://kiosk.citypulsekiosks.com/assets/k3d/' . 'k3d.css', array( 'citypulse' ), $v );
+		wp_enqueue_style( 'citypulse-renders', 'https://kiosk.citypulsekiosks.com/assets/k3d/' . 'renders.css', array( 'citypulse-3d' ), $v );
+		wp_enqueue_script( 'citypulse-3d', 'https://kiosk.citypulsekiosks.com/assets/k3d/' . 'city.js', array(), $v, true );
 	}
 	if ( is_page( 'test-the-kiosk' ) ) {
 		wp_enqueue_script( 'citypulse-test-kiosk', $uri . 'test-kiosk.js', array(), $v, true );
