@@ -187,7 +187,7 @@ def page(path, title, desc, body, active=None, kiosk=False, extra_js=(), extra_c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{R}}assets/styles.css?v=20261225b">
+<link rel="stylesheet" href="{{R}}assets/styles.css?v=20261225c">
 {''.join(f'<link rel="stylesheet" href="{{R}}assets/{c}">' for c in extra_css)}</head>
 <body>
 {header(active or path)}
@@ -309,7 +309,7 @@ def try_band(home=False):
     <p>The same screen guests use at Hotel Lexen in North Hollywood. Ask the concierge, plan an evening and see exactly where your ad sits — on every screen.</p>
     <ul class="try-points"><li>Real kiosk software, placeholder ads</li><li>Five sizes, from countertop to a 7-foot tower</li><li>Works on your phone too</li></ul>
     <div class="btn-row"><a class="btn" href="{{R}}test-the-kiosk/">Test the kiosk</a><a class="btn btn-ghost" href="{go}"><span>Get started — [[P:y1]]/yr</span></a></div></div>
-  <a class="try-shot" href="{{R}}test-the-kiosk/" aria-label="Open the live kiosk demo"><span class="try-device"><img src="{{R}}assets/kiosk-screen-sm.jpg" alt="" width="360" height="640" loading="lazy" decoding="async"></span><span class="try-play">Tap to try it</span></a>
+  <a class="try-shot" href="{{R}}test-the-kiosk/" aria-label="Open the live kiosk demo"><span class="try-device"><img src="{{R}}assets/kiosk-screen-sm.jpg" srcset="{{R}}assets/kiosk-screen-sm.jpg 360w, {{R}}assets/kiosk-screen.jpg 720w, {{R}}assets/kiosk-screen-1080.webp 1080w" sizes="(max-width:640px) 66vw, 300px" alt="" width="360" height="640" loading="lazy" decoding="async"></span><span class="try-play">Tap to try it</span></a>
 </div></section>'''
 
 def host_band():

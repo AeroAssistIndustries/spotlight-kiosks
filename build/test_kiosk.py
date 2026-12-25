@@ -32,7 +32,7 @@ def tk_page():
   <div class="tk-stage">
     <div class="tk-device" id="tk-device" data-finish="black">
       <div class="tk-head"><div class="tk-screen" id="tk-screen" data-local="{{R}}kiosk-app/?demo=1" data-remote="{TK_KIOSK_REMOTE}">
-        <img class="tk-poster" src="{{R}}assets/kiosk-screen.jpg" alt="" width="720" height="1280">
+        <img class="tk-poster" src="{{R}}assets/kiosk-screen.jpg" srcset="{{R}}assets/kiosk-screen.jpg 720w, {{R}}assets/kiosk-screen-1080.webp 1080w" sizes="(max-width:640px) 90vw, 460px" alt="" width="720" height="1280">
         <button class="tk-start" type="button" id="tk-start"><span>Tap to start</span><small>Loads the live kiosk</small></button>
         <div class="tk-admark" aria-hidden="true"><span>Your ad here · on every screen</span></div>
       </div></div>

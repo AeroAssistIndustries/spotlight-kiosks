@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.5.6' );
+define( 'CITYPULSE_VERSION', '1.5.7' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -113,11 +113,22 @@ add_filter( 'the_content', function ( $c ) {
 	return is_string( $new ) ? $new : $c;
 }, 21 );
 
-/** Pictures that are also kept in a larger size: the browser gets the choice, so they stay sharp on wide and high-resolution screens.
+/** Pictures that are also kept in a larger size: the browser gets the choice, so they stay sharp on phones, wide and high-resolution screens.
     The page content names one file only. */
 add_filter( 'the_content', function ( $c ) {
-	$a = get_theme_file_uri( 'assets/' );
-	$c = str_replace( 'assets/kiosk-lexen-sm.jpg"', 'assets/kiosk-lexen-sm.jpg" srcset="' . esc_url( $a . 'kiosk-lexen-sm.jpg' ) . ' 900w, ' . esc_url( $a . 'kiosk-lexen.jpg' ) . ' 1600w" sizes="(max-width:900px) 92vw, 40vw"', $c );
+	$a    = get_theme_file_uri( 'assets/' );
+	$pics = array(
+		'kiosk-lexen-sm.jpg'  => array( '(max-width:900px) 92vw, 40vw', array( 'kiosk-lexen-sm.jpg' => 900, 'kiosk-lexen.jpg' => 1600 ) ),
+		'kiosk-screen-sm.jpg' => array( '(max-width:640px) 66vw, 300px', array( 'kiosk-screen-sm.jpg' => 360, 'kiosk-screen.jpg' => 720, 'kiosk-screen-1080.webp' => 1080 ) ),
+		'kiosk-screen.jpg'    => array( '(max-width:640px) 90vw, 460px', array( 'kiosk-screen.jpg' => 720, 'kiosk-screen-1080.webp' => 1080 ) ),
+	);
+	foreach ( $pics as $file => $p ) {
+		$set = array();
+		foreach ( $p[1] as $f => $w ) {
+			$set[] = esc_url( $a . $f ) . ' ' . $w . 'w';
+		}
+		$c = str_replace( 'assets/' . $file . '" ', 'assets/' . $file . '" srcset="' . implode( ', ', $set ) . '" sizes="' . $p[0] . '" ', $c );
+	}
 	$k = 'https://kiosk.citypulsekiosks.com/assets/k3d/img/';
 	foreach ( array( 'lobby', 'macro' ) as $n ) {
 		$c = str_replace( $k . $n . '.webp"', $k . $n . '.webp" srcset="' . $k . $n . '.webp 2400w, ' . $k . $n . '-3840.webp 3840w" sizes="100vw"', $c );
