@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.5.5' );
+define( 'CITYPULSE_VERSION', '1.5.6' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -112,6 +112,18 @@ add_filter( 'the_content', function ( $c ) {
 	$new = preg_replace( '/<picture><source media="\(max-width:559px\)[^>]*><img [^>]*class="k3-poster"[^>]*><\/picture>/', $pic, $c, 1 );
 	return is_string( $new ) ? $new : $c;
 }, 21 );
+
+/** Pictures that are also kept in a larger size: the browser gets the choice, so they stay sharp on wide and high-resolution screens.
+    The page content names one file only. */
+add_filter( 'the_content', function ( $c ) {
+	$a = get_theme_file_uri( 'assets/' );
+	$c = str_replace( 'assets/kiosk-lexen-sm.jpg"', 'assets/kiosk-lexen-sm.jpg" srcset="' . esc_url( $a . 'kiosk-lexen-sm.jpg' ) . ' 900w, ' . esc_url( $a . 'kiosk-lexen.jpg' ) . ' 1600w" sizes="(max-width:900px) 92vw, 40vw"', $c );
+	$k = 'https://kiosk.citypulsekiosks.com/assets/k3d/img/';
+	foreach ( array( 'lobby', 'macro' ) as $n ) {
+		$c = str_replace( $k . $n . '.webp"', $k . $n . '.webp" srcset="' . $k . $n . '.webp 2400w, ' . $k . $n . '-3840.webp 3840w" sizes="100vw"', $c );
+	}
+	return $c;
+}, 100 );
 
 /** Path of the current request relative to the site root, e.g. "advertise/" or "venues/hotels/". */
 function citypulse_current_path() {

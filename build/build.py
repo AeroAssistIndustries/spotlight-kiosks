@@ -305,7 +305,7 @@ page("agencies/", "For agencies & partners", "CityPulse kiosk advertising for ag
 hosts = page_hero([("For venues","venues/"),("Host a kiosk","hosts/")], "Upgrade your space. Keep it simple.",
   "A premium digital amenity at no cost for qualified venues. Help visitors find useful information while your team focuses on service.",
   btns(("Request a kiosk","#inquiry"),("Prepare your venue","resources/host-preparation/","btn-ghost")),
-  aside=f'<div class="hero-photo"><img src="{{R}}assets/kiosk-lexen-sm.jpg" alt="CityPulse kiosk showing the Hotel Lexen guest directory in the hotel lounge" width="900" height="675"></div>') + f'''
+  aside=f'<div class="hero-photo"><img src="{{R}}assets/kiosk-lexen-sm.jpg" srcset="{{R}}assets/kiosk-lexen-sm.jpg 900w, {{R}}assets/kiosk-lexen.jpg 1600w" sizes="(max-width:900px) 92vw, 40vw" alt="CityPulse kiosk showing the Hotel Lexen guest directory in the hotel lounge" width="900" height="675"></div>') + f'''
 <section class="section"><div class="wrap">
   {head("We bring the kiosk. You bring the space.")}
   <div class="path"><div class="path-main"><h3>Included in the host offering</h3>{check_list(["Kiosk hardware and software","Coordinated installation and setup","Your venue information and content updates","Routine maintenance and ongoing support"])}</div>
@@ -329,7 +329,7 @@ venues = page_hero([("For venues","venues/")], "Useful in your space. Relevant t
 page("venues/", "Venues", "CityPulse kiosks for hotels, medical offices, car dealerships and restaurants.", venues)
 
 for v in VENUES:
-    aside = (f'<div class="hero-photo"><img src="{{R}}assets/{v["photo"]}" alt="{v["photo_alt"]}" width="900" height="675"></div>' if v.get("photo")
+    aside = (f'<div class="hero-photo"><img src="{{R}}assets/{v["photo"]}" srcset="{{R}}assets/{v["photo"]} 900w, {{R}}assets/{v["photo"].replace("-sm.",".")} 1600w" sizes="(max-width:900px) 92vw, 40vw" alt="{v["photo_alt"]}" width="900" height="675"></div>' if v.get("photo")
              else f'<div class="moment" style="background:var(--stone)">{mini(v["venue"], v["tiles"], v["finish"])}<dl><dt>The visitor moment</dt><dd>{v["moment"]}</dd><dt>On screen</dt><dd>{v["mh"]}</dd></dl></div>')
     note = f'<div class="callout" style="margin-top:32px"><b>Keep healthcare content informational.</b><p>{v["note"].split(". ",1)[1]}</p></div>' if v.get("note") else ""
     demo_venue = {"hotels": "the hotel lobby", "medical": "the medical office", "automotive": "the dealership lounge"}.get(v["slug"])
@@ -460,7 +460,7 @@ page("faqs/", "Common questions", "Answers about hosting a CityPulse kiosk, adve
 about = page_hero([("About us","about/")], "Good places. Useful connections.",
   "We're building a simpler way for people to discover what's around them — and for local businesses to be part of that moment.",
   btns(("How CityPulse works","how-it-works/"),("Our story","#story","btn-ghost")),
-  aside=f'<div class="hero-photo"><img src="{{R}}assets/kiosk-lexen-sm.jpg" alt="CityPulse kiosk showing the Hotel Lexen guest directory in the hotel lounge" width="900" height="675"></div>') + f'''
+  aside=f'<div class="hero-photo"><img src="{{R}}assets/kiosk-lexen-sm.jpg" srcset="{{R}}assets/kiosk-lexen-sm.jpg 900w, {{R}}assets/kiosk-lexen.jpg 1600w" sizes="(max-width:900px) 92vw, 40vw" alt="CityPulse kiosk showing the Hotel Lexen guest directory in the hotel lounge" width="900" height="675"></div>') + f'''
 <section class="section"><div class="wrap faq-grid"><div><h2>Good places deserve to be found.</h2></div>
   <div class="prose"><p style="font-size:20px;color:var(--ink)">A few minutes in a lobby or waiting area can become a useful connection.</p><p>Visitors might be choosing lunch, looking for directions, exploring a service or learning what a venue offers. CityPulse brings those possibilities together on a professionally managed touch screen.</p><p>Our purpose is practical: useful information for visitors, a modern amenity for venues and relevant visibility for the surrounding business community.</p></div></div></section>
 <section class="section dark"><div class="wrap">{head("Designed to work for everyone involved.", "The venue, the visitor and the local business each have a place in the CityPulse model.")}

@@ -709,3 +709,22 @@ ${lines.map((l, i) => `<text x="90" y="${(tall ? 200 : 380) + i * fs * 1.08}" fo
     if (f && v[0] && !f.value) f.value = String(v[0]).slice(0, 60);
   } catch (e) { /* nothing saved */ }
 })();
+
+/* Sharp pictures at every width: when a picture stands larger than the file it was given, the browser is told its real width and takes
+   the next larger file, if there is one. Runs when a picture arrives and after the window has changed size. */
+(function () {
+  function list(s) { return (s.getAttribute("srcset") || "").split(",").map(function (c) { var m = /^\s*(\S+)\s+(\d+)w\s*$/.exec(c); return m ? { u: m[1].replace(/^(\.{0,2}\/)+/, "").split("?")[0], w: +m[2] } : null; }).filter(Boolean); }
+  function ask(i) {
+    var now = i.currentSrc; if (!now || !i.complete) return;
+    var b = i.getBoundingClientRect(), need = b.width; if (need && i.naturalHeight && getComputedStyle(i).objectFit === "cover") need = Math.max(need, b.height * i.naturalWidth / i.naturalHeight); // cropped: its height counts too
+    need *= window.devicePixelRatio || 1; if (need < 90) return;
+    var p = i.closest("picture"); (p ? [].slice.call(p.querySelectorAll("source")).concat(i) : [i]).forEach(function (s) {
+      var c = list(s), has = c.filter(function (x) { return now.indexOf(x.u) >= 0; })[0]; if (!has) return;
+      if (need > has.w * 1.08 && c.some(function (x) { return x.w > has.w; })) s.sizes = Math.ceil(need / (window.devicePixelRatio || 1)) + "px";
+    });
+  }
+  document.addEventListener("load", function (e) { if (e.target && e.target.tagName === "IMG") ask(e.target); }, true);
+  function all() { [].forEach.call(document.images, ask); }
+  if (document.readyState === "complete") all(); else window.addEventListener("load", all);
+  var t = 0; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(all, 350); });
+})();

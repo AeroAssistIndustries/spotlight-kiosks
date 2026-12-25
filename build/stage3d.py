@@ -1,6 +1,6 @@
 # The 3D kiosk stage: the kiosk on its city planet with the real interface on its glass.
 # Markup lives in build/k3d/stage.html, the code in build/k3d/src (bundled to assets/k3d/city.js by build/k3d/build.sh).
-import os
+import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 V = "5"                                   # raise after every rebuild of assets/k3d so browsers fetch the new files
 S = "5"                                   # the same for the two style files, which change more often than the films
@@ -22,7 +22,7 @@ def renders():
     """The render sections: the lobby, the two finishes, the ad space and the five sizes."""
     h = open(os.path.join(HERE, "k3d", "renders.html"), encoding="utf-8").read().strip()
     h = h.replace('class="r3 ', 'class="r3 k3-site ')
-    return "\n" + h.replace("k3d/img/", "{R}assets/k3d/img/").replace("https://citypulsekiosks.com/#get-started", "{R}#get-started").replace(' target="_blank" rel="noopener"', "") + "\n"
+    return "\n" + re.sub(r'src="(k3d/img/)(lobby|macro)\.webp"', r'src="\1\2.webp" srcset="\1\2.webp 2400w, \1\2-3840.webp 3840w" sizes="100vw"', h).replace("k3d/img/", "{R}assets/k3d/img/").replace("https://citypulsekiosks.com/#get-started", "{R}#get-started").replace(' target="_blank" rel="noopener"', "") + "\n"
 
 def film():
     """The home page hero: the same stage with no buttons to learn. It plays by itself behind the home headline (build/k3d/film.html)."""

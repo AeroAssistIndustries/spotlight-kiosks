@@ -57,25 +57,38 @@ html body :is(.btn,.lp-button,.site-nav>a.btn):is(:hover,:focus-visible)::before
 
 /* ================= BLOG AND CLUB PAGES (plugins "CityPulse Blog" and "Loyalty Program"): the same full width =================
    Both plugins take their width from one setting; type grows with --u like everywhere else. */
-.lpb{--lpb-max:3840px!important}
-.lpb .lpb-wrap{padding-left:calc(var(--gutter)/var(--u));padding-right:calc(var(--gutter)/var(--u));zoom:var(--u)}
+html body .lpb{--lpb-max:3840px!important}
+html body .lpb .lpb-wrap{padding-left:calc(var(--gutter)/var(--u));padding-right:calc(var(--gutter)/var(--u));zoom:var(--u)}
 @media (min-width:1500px){
-  .lpb-list .lpb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .lpb-list .lpb-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  html body .lpb-list .lpb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body .lpb-list .lpb-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media (min-width:1200px){
   /* an article opens with its title on the left and its picture beside it */
-  .lpb-single{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .lpb-single>*{grid-column:1/-1;min-width:0;width:100%}
-  .lpb-single>.lpb-hero{grid-row:1;display:flex;align-items:center}
-  .lpb-single>.lpb-hero>.lpb-wrap{width:100%}
-  .lpb-single .lpb-wrap--post{max-width:none;padding-right:calc(50% + 28px)}
-  .lpb-single>.lpb-cover{grid-row:1;grid-column:2;align-self:center;z-index:1;max-width:none;margin:0;padding-top:clamp(28px,3vw,64px);padding-bottom:clamp(28px,3vw,64px);padding-left:28px}
-  .lpb-single>.lpb-layout{grid-template-columns:300px minmax(0,1fr);column-gap:clamp(40px,4vw,120px);padding-top:clamp(48px,4vw,90px)}
-  .lpb-single .lpb-article{max-width:820px}
+  html body .lpb-single{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  html body .lpb-single>*{grid-column:1/-1;min-width:0;width:100%}
+  html body .lpb-single>.lpb-hero{grid-row:1;display:flex;align-items:center}
+  html body .lpb-single>.lpb-hero>.lpb-wrap{width:100%}
+  html body .lpb-single .lpb-wrap--post{max-width:none;padding-right:calc(50% + 28px)}
+  html body .lpb-single>.lpb-cover{grid-row:1;grid-column:2;align-self:center;z-index:1;max-width:none;margin:0;padding-top:clamp(28px,3vw,64px);padding-bottom:clamp(28px,3vw,64px);padding-left:28px}
+  html body .lpb-single>.lpb-layout{grid-template-columns:300px minmax(0,1fr);column-gap:clamp(40px,4vw,120px);padding-top:clamp(48px,4vw,90px)}
+  html body .lpb-single .lpb-article{max-width:820px}
 }
-@media (min-width:1500px){.lpb-single>.lpb-layout{grid-template-columns:300px minmax(0,820px) 300px;justify-content:space-between}}
+@media (min-width:1500px){html body .lpb-single>.lpb-layout{grid-template-columns:300px minmax(0,820px) 300px;justify-content:space-between}}
 .lp-scope.lp-public.lp-public{--lp-container:3840px!important;--lp-gutter:calc(var(--gutter)/var(--u))!important}
 .lp-scope.lp-public.lp-public .lp-band{width:auto!important;margin-left:0!important;margin-right:0!important}
 .lp-scope.lp-public.lp-public .lp-wrap{zoom:var(--u)}
 @media (min-width:1300px){.lp-scope.lp-public.lp-public .lp-hero__fan{max-width:max(640px,min(38vw/var(--u),1180px))}}
+
+/* ================= CHECK OF 25 DEC 2026: what stood out between 360 and 3840px ================= */
+/* long web addresses in an article break instead of running off a phone */
+html body .lpb-article{overflow-wrap:anywhere}
+/* "Live demo" is a label like the others: same size, same distance to its heading */
+.try-copy>p.eyebrow{margin:0 0 18px;font-size:calc(13px*var(--u,1));line-height:1;max-width:none;color:var(--lamp)}
+/* tick boxes keep their shape beside long labels, sliders are easy to grab with a finger */
+label input[type=checkbox],label input[type=radio],.checklist input{flex:none}
+.range-row input[type=range]{min-height:30px}
+@media (min-width:641px) and (max-width:1019px){
+  /* tablets: a single article left in the last row takes the whole row, picture beside text */
+  html body .lpb-grid>.lpb-card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+}
