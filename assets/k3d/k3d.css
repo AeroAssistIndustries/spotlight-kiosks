@@ -1,5 +1,5 @@
 /* CityPulse in 3D: stage, copy, controls and labels */
-.k3{--teal:#22C7B6;--ink:#0F1C2B;--line:rgba(255,255,255,.16);--sub:rgba(255,255,255,.74);--glass:rgba(9,18,29,.86);position:relative;isolation:isolate;overflow:hidden;background:#03070d;color:#fff;height:calc(100vh - var(--head-h,0px));height:calc(100svh - var(--head-h,0px));min-height:500px;max-height:1100px;font-family:"CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.k3{--teal:#22C7B6;--ink:#0F1C2B;--line:rgba(255,255,255,.16);--sub:rgba(255,255,255,.74);--glass:rgba(9,18,29,.86);position:relative;isolation:isolate;overflow:hidden;background:#03070d;color:#fff;height:calc(100vh - var(--head-h,0px));height:calc(100svh - var(--head-h,0px));min-height:500px;max-height:1100px;font-family:"Instrument Sans","CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 /* on the CityPulse site the words line up with the logo in the header */
 .k3-site{--k3-left:calc(max(0px,(100vw - var(--max,1200px))/2) + var(--gutter,clamp(20px,4vw,40px)))}
 .r3.k3-site{--pad:calc(max(0px,(100vw - var(--max,1200px))/2) + var(--gutter,clamp(20px,4vw,40px)))}
@@ -94,6 +94,7 @@ button.k3-l{pointer-events:auto}
 .k3-wait i{display:block;height:100%;width:40%;background:var(--teal);animation:k3w 1.1s ease-in-out infinite}
 @keyframes k3w{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
 .k3.k3-live .k3-wait,.k3.k3-off .k3-wait{opacity:0}
+.k3.k3-live .k3-wait i,.k3.k3-off .k3-wait i{animation:none}
 .k3-flat{display:none}.k3.k3-off .k3-bar,.k3.k3-off .k3-tog,.k3.k3-off .k3-copy .k3-row{display:none}.k3.k3-off .k3-copy .k3-flat{display:inline-flex;margin-top:24px}.k3-film.k3-off .k3-copy .k3-row{display:flex}
 @media (max-width:1180px){.k3-tog button span{display:none}.k3-tog button{width:46px;padding:0;justify-content:center}.k3-bar button{padding:0 14px;font-size:15px}.k3-bar .k3-play{width:46px;padding:0}}
 @media (max-width:900px){.k3-bar button:not(.k3-play) svg{display:none}}
@@ -106,7 +107,7 @@ button.k3-l{pointer-events:auto}
 .k3-call{margin-top:16px!important;font-size:15px!important}
 .k3-call a{color:#fff;font-weight:650;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
 .k3-btn .cp-was{opacity:.6;margin-right:.3em}
-.k3-strip{--teal:#22C7B6;background:#03070d;color:#fff;border-top:1px solid rgba(255,255,255,.12);padding:22px var(--k3-left,max(5vw,24px));font-family:"CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif}
+.k3-strip{--teal:#22C7B6;background:#03070d;color:#fff;border-top:1px solid rgba(255,255,255,.12);padding:22px var(--k3-left,max(5vw,24px));font-family:"Instrument Sans","CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif}
 .k3-strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px}
 .k3-strip b{display:block;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff}
 .k3-strip span{font-size:14px;line-height:1.35;color:rgba(255,255,255,.72)}

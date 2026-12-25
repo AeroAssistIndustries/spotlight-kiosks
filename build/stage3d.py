@@ -3,7 +3,8 @@
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 V = "4"                                   # raise after every rebuild of assets/k3d so browsers fetch the new files
-CSS = (f"k3d/k3d.css?v={V}", f"k3d/renders.css?v={V}")
+S = "5"                                   # the same for the two style files, which change more often than the films
+CSS = (f"k3d/k3d.css?v={S}", f"k3d/renders.css?v={S}")
 JS = (f"k3d/city.js?v={V}",)
 
 def stage(first="", title="", intro="", tour=True):

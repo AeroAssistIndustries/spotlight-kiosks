@@ -49,4 +49,8 @@ p,li,dd{text-wrap:pretty}
 .hero-live .live-pill{background:rgba(22,38,56,.92);-webkit-backdrop-filter:none;backdrop-filter:none}
 .cta-band::before{animation:none}
 .live-pill i::after{animation-iteration-count:4}
+/* the sheen in the metal buttons (plugin "CityPulse Metallic Buttons") stands still; it glides while the pointer is on the button.
+   Moving all the time it kept a laptop as busy as a film does. */
+html body :is(.btn,.lp-button,.site-nav>a.btn)::before{animation-play-state:paused!important;animation-delay:-4.6s!important}
+html body :is(.btn,.lp-button,.site-nav>a.btn):is(:hover,:focus-visible)::before{animation-play-state:running!important}
 @media (max-width:760px){.m-cta{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}

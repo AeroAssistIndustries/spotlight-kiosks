@@ -1,5 +1,5 @@
 /* The kiosk render sections: one room, two finishes, the ad space, five sizes */
-.r3{--teal:#22C7B6;--ink:#0F1C2B;--line:rgba(255,255,255,.14);--sub:rgba(255,255,255,.72);--pad:max(5vw,20px);background:#03070d;color:#fff;font-family:"CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.r3{--teal:#22C7B6;--ink:#0F1C2B;--line:rgba(255,255,255,.14);--sub:rgba(255,255,255,.72);--pad:max(5vw,20px);background:#03070d;color:#fff;font-family:"Instrument Sans","CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .r3 *{box-sizing:border-box}
 .r3 img{display:block;max-width:100%;height:auto}
 .r3 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}

@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.5.2' );
+define( 'CITYPULSE_VERSION', '1.5.3' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -109,7 +109,7 @@ add_filter( 'the_content', function ( $c ) {
 	$pic = '<picture><source media="(max-width:559px),(max-width:759px) and (min-height:521px),(max-width:1099px) and (max-aspect-ratio:20/23)" type="image/avif" srcset="' . $b . 'phone-1080.avif 1080w, ' . $b . 'phone-1620.avif 1620w" sizes="100vw">'
 		. '<source type="image/avif" srcset="' . $b . '1600.avif 1600w, ' . $b . '2560.avif 2560w, ' . $b . '3840.avif 3840w" sizes="max(100vw,215vh)">'
 		. '<img class="k3-poster" src="' . $b . '2560.jpg" width="2560" height="1190" alt="A CityPulse kiosk standing on a small glowing city planet at night" fetchpriority="high"></picture>';
-	$new = preg_replace( '/<picture><source media="\(max-width:559px\)[^>]*><img class="k3-poster"[^>]*><\/picture>/', $pic, $c, 1 );
+	$new = preg_replace( '/<picture><source media="\(max-width:559px\)[^>]*><img [^>]*class="k3-poster"[^>]*><\/picture>/', $pic, $c, 1 );
 	return is_string( $new ) ? $new : $c;
 }, 21 );
 
