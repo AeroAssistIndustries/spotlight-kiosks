@@ -53,7 +53,7 @@
 .k3-range input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 14px rgba(0,0,0,.5),0 0 0 6px rgba(34,199,182,.22)}
 .k3-range input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 14px rgba(0,0,0,.5),0 0 0 6px rgba(34,199,182,.22)}
 .k3-sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px;max-width:470px}
-.k3-sizes button{min-height:64px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--glass);display:grid;align-content:center;justify-items:center;gap:3px;font-size:12.5px;font-weight:500;color:var(--sub);transition:.2s}
+.k3-sizes button{min-width:0;overflow:hidden;min-height:64px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--glass);display:grid;align-content:center;justify-items:center;gap:3px;font-size:12.5px;font-weight:500;color:var(--sub);transition:.2s}
 .k3-sizes b{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.03em}
 .k3-sizes button.on{border-color:var(--teal);background:rgba(34,199,182,.18);color:#fff}
 .k3-spec{min-height:5.6em}
@@ -227,3 +227,6 @@ button.k3-l{pointer-events:auto}
 /* phones held sideways: the home opening keeps to one screen with the headline, both buttons side by side and the phone number */
 @media (max-height:520px){.k3.k3-film{height:calc(100vh - var(--head-h,0px));height:calc(100svh - var(--head-h,0px));min-height:290px}.k3-film .k3-pill,.k3-film .k3-lede{display:none}.k3-film .k3-copy .k3-row{flex-wrap:nowrap;margin-top:16px}.k3-film .k3-btn{white-space:nowrap}.k3-film .k3-call{margin-top:10px!important}}
 @media (max-height:520px){.k3-l.sizes span{display:none}}
+/* a narrow window or side pane: names in the picture a size smaller, and the five sizes in two rows without the second line */
+@media (max-width:1099px){.k3-l.sizes b{font-size:17px}.k3-l.sizes span{font-size:12px}.k3-sizes button{font-size:12px}.k3-sizes b{font-size:16.5px}}
+.k3-two .k3-l.sizes span{display:none}
