@@ -2292,7 +2292,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #0F1C2B !imp
   h1{font-size:clamp(84px,5.1vw,172px)}
   h2{font-size:clamp(54px,3.35vw,118px)}
   .section,.demo{padding:clamp(96px,6.6vw,200px) 0}
-  .section-head{gap:clamp(40px,5vw,160px)}
+  .section-head{column-gap:clamp(40px,5vw,160px)}
   .lede{font-size:calc(21px*var(--u))}
 }
 h1,h2,h3{text-wrap:balance}
@@ -2374,6 +2374,13 @@ html body .lpb-article{overflow-wrap:anywhere}
 .lx-nav i:nth-child(2)::before{top:1.7cqw;width:2.2cqw;height:2.2cqw;margin-left:-.7cqw}
 /* ad preview: letters that reach below the line are not cut off */
 .co-ad-txt b{padding-bottom:.18em;margin-bottom:-.06em}
+/* "For venue owners" is a label like the others */
+.host-band p.eyebrow{margin:0 0 18px;font-size:calc(13px*var(--u,1));line-height:1;max-width:none;color:#0a4f48}
+/* the search box is wide enough for its hint and fills its own row on tablets */
+.filters .search{flex:1 1 330px;max-width:420px}
+@media (max-width:1100px){.filters .search{max-width:none}}
+/* a very short page on a tall screen: the footer's color goes on to the bottom of the window */
+.site-footer{box-shadow:0 50vh 0 50vh #0A1420}
 /* tick boxes keep their shape beside long labels, sliders are easy to grab with a finger */
 label input[type=checkbox],label input[type=radio],.checklist input{flex:none}
 .range-row input[type=range]{min-height:30px}
