@@ -118,6 +118,47 @@ add_action( 'init', function () {
 	}
 }, 21 );
 
+/** Once (theme 1.5.0, Dec 2026): the kiosk in 3D on /kiosk/ and /test-the-kiosk/, with the new renders. Only those two pages change, and only the blocks named here; WordPress keeps the earlier version under Revisions. */
+add_action( 'init', function () {
+	if ( (int) get_option( 'citypulse_3d_v' ) >= 1 ) {
+		return;
+	}
+	$new = json_decode( (string) file_get_contents( get_theme_file_path( 'content/kiosk-3d.json' ) ), true ); // phpcs:ignore
+	if ( empty( $new['kiosk'] ) || empty( $new['test'] ) ) {
+		return;
+	}
+	update_option( 'citypulse_3d_v', 1 );
+	$split = function ( $c ) {
+		return preg_match_all( '/<!-- wp:html -->.*?<!-- \/wp:html -->/s', $c, $m ) ? $m[0] : array();
+	};
+	kses_remove_filters();
+	$pg = get_page_by_path( 'kiosk' );
+	if ( $pg && false === strpos( $pg->post_content, 'id="k3"' ) ) {
+		$out  = array();
+		$done = false;
+		foreach ( $split( $pg->post_content ) as $b ) {
+			if ( false !== strpos( $b, 'class="page-hero"' ) ) {
+				$out  = array_merge( $out, $new['kiosk'] );
+				$done = true;
+			} elseif ( false === strpos( $b, 'id="hardware"' ) && false === strpos( $b, 'id="demo"' ) && false === strpos( $b, 'Know the venue.' ) ) {
+				$out[] = $b;
+			}
+		}
+		if ( $done ) {
+			wp_update_post( array( 'ID' => $pg->ID, 'post_content' => wp_slash( implode( "\n\n", $out ) ) ) );
+		}
+	}
+	$pg = get_page_by_path( 'test-the-kiosk' );
+	if ( $pg && false === strpos( $pg->post_content, 'id="k3"' ) ) {
+		$c = str_replace( '<h1 id="tk-title">Test the kiosk.</h1>', '<h2 id="tk-title">Ask it anything.</h2>', $pg->post_content );
+		wp_update_post( array( 'ID' => $pg->ID, 'post_content' => wp_slash( $new['test'] . "\n\n" . $c ) ) );
+	}
+	kses_init_filters();
+	if ( function_exists( 'wp_cache_flush' ) ) {
+		wp_cache_flush();
+	}
+}, 22 );
+
 /** Once per brand update: fix the site name if the host set it as one word (e.g. "Citypulsekiosks"). */
 add_action( 'init', function () {
 	if ( (int) get_option( 'citypulse_brand_v' ) >= 2 ) {

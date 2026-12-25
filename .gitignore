@@ -5,3 +5,6 @@ dist/
 .wrangler/
 build/brand/out/
 build/brand/fonts/
+build/k3d/node_modules/
+build/k3d/capture/raw/
+build/k3d/capture/hi-*.png

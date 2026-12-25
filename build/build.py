@@ -77,34 +77,16 @@ home = f'''
 page("", "Turn wait time into opportunity", "Touch-screen kiosks that give visitors useful venue information and put local businesses in front of them. Free for qualified venues. Local ads from [[T:y1]] a year or [[T:mo]] a month.", home, active="", extra_js=("checkout.js",))
 
 # ================================================================ THE KIOSK
-kiosk_page = page_hero([("The kiosk","kiosk/")], "One screen. A world of possibility.",
-  "A digital concierge, information hub and local advertising platform in one professionally managed touch-screen kiosk.",
-  btns(("Test the kiosk","test-the-kiosk/"),("See pricing","pricing/","btn-ghost")),
-  aside=f'<div class="hero-photo"><img src="{{R}}assets/kiosk-lexen-sm.jpg" alt="CityPulse kiosk showing the Hotel Lexen guest directory in the hotel lounge" width="900" height="675"></div>') + f'''
-{section(head("Useful information. A local next step.", "A digital concierge and local discovery hub, together on one approachable touch screen.") + '''<div class="cards">
-  <div class="card"><h3>Know the venue.</h3><p>Amenities, directions and helpful answers in one place.</p></div>
-  <div class="card"><h3>Discover the neighborhood.</h3><p>Dining, services and experiences with a local connection.</p></div>
-  <div class="card"><h3>Find a useful next step.</h3><p>A relevant message and a QR code to take it home.</p></div></div>''')}
-{try_band()}
-<section class="section" style="background:var(--stone)" id="hardware"><div class="wrap">
-  {head("Two finishes. One welcome screen.", "Every kiosk runs the same software. The finish is chosen to suit the room.")}
-  <div class="hw-grid">
-    <figure class="hw"><img src="{{R}}assets/kiosk-lexen-sm.jpg" alt="CityPulse kiosk showing the Hotel Lexen guest directory in the hotel lounge" width="900" height="675" loading="lazy">
-      <figcaption><h3>Guest Directory</h3><p>Brushed silver enclosure with an integrated card slot. Suits hotel lobbies, medical offices and service lounges.</p>
-      <ul class="pills"><li>Portrait touch display</li><li>Dining, amenities, local guide and events</li><li>Ad space on every screen</li></ul></figcaption></figure>
-    <figure class="hw hw-alt">{mini("your venue", ("Dining","Amenities","Local guide","Events"), "black")}
-      <figcaption><h3>Lobby Concierge</h3><p>Matte black column and base. Made for dealership lounges, restaurants and darker, wood-toned interiors.</p>
-      <ul class="pills"><li>Portrait touch display</li><li>Service status, offers and local guide</li><li>Ad space on every screen</li></ul></figcaption></figure>
-  </div>
-</div></section>
+import stage3d
+kiosk_page = stage3d.stage() + stage3d.renders() + f'''
 {section(head("A managed amenity. We handle the details.") + '''<div class="cards">
   <div class="card"><h3>Hardware & software</h3><p>The kiosk and its software are part of the managed host offering.</p></div>
   <div class="card"><h3>Installation & content</h3><p>We coordinate setup and relevant venue information with your team.</p></div>
   <div class="card"><h3>Maintenance & support</h3><p>Content updates and routine service are handled by CityPulse.</p></div></div>''')}
 {cta_band()}'''
-page("kiosk/", "The kiosk", "A digital concierge, information hub and local advertising platform in one managed touch-screen kiosk. Tap the real kiosk in the live demo.", kiosk_page)
+page("kiosk/", "The kiosk", "A digital concierge, information hub and local advertising platform in one managed touch-screen kiosk. Tap it, take it apart and put your name on it in 3D.", kiosk_page, extra_js=stage3d.JS, extra_css=stage3d.CSS)
 from test_kiosk import tk_page
-page("test-the-kiosk/", "Test the kiosk", "Tap around the real CityPulse kiosk software, then see the kiosk to scale in five sizes from a 21.5-inch countertop to a 55-inch tower.", tk_page(), active="kiosk/", extra_js=("test-kiosk.js",))
+page("test-the-kiosk/", "Test the kiosk", "Tap around the real CityPulse kiosk software, then see the kiosk to scale in five sizes from a 21.5-inch countertop to a 55-inch tower.", tk_page(), active="kiosk/", extra_js=stage3d.JS + ("test-kiosk.js",), extra_css=stage3d.CSS)
 page("operations/", "Team library (demo)", "Demo of the CityPulse team library. Enter the access code to preview file names.", '<section class="section"><div class="wrap"><div class="ops-app" id="ops-app"><p>Loading…</p><noscript><p>Turn on JavaScript to open this page.</p></noscript></div></div></section>', extra_js=("operations.js",))
 page("host/", "Host dashboard (demo)", "Demo of the host dashboard: kiosk status and visit counts. Sample data only.", '<section class="section"><div class="wrap"><div class="ops-app" id="host-app"><p>Loading…</p><noscript><p>Turn on JavaScript to open this page.</p></noscript></div></div></section>', extra_js=("host.js",))
 page("kiosk-test/", "Kiosk test", "Test page for a CityPulse kiosk: connection check and a test check-in to the website.", '<section class="section"><div class="wrap"><div class="ktest" id="ktest-app"><p>Loading…</p><noscript><p>Turn on JavaScript to run this test.</p></noscript></div></div></section>', extra_js=("kiosk-test.js",))
@@ -125,7 +107,7 @@ KIOSK_DOC = f'''<!doctype html>
 <title>Lexen North Hollywood · Concierge</title>
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="../assets/styles.css?v=20261008b">
-<link rel="stylesheet" href="../assets/cp-kiosk.css?v=17">
+<link rel="stylesheet" href="../assets/cp-kiosk.css?v=18">
 </head>
 <body class="kiosk-body">
 {KIOSK_BODY.replace("{R}", "../")}

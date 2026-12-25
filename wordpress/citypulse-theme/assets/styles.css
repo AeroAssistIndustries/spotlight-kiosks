@@ -1954,7 +1954,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #0F1C2B !imp
 .tk-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(60% 70% at 78% 40%,rgba(34,199,182,.18),transparent 70%),radial-gradient(50% 60% at 10% 100%,rgba(217,180,90,.10),transparent 70%),linear-gradient(180deg,#0b1724,#0F1C2B 60%,#0c1825);padding:clamp(28px,4vw,56px) 0 clamp(48px,6vw,88px)}
 .tk-hero .crumbs,.tk-hero .crumbs a{color:#9fb0c0}
 .tk-hero .eyebrow{color:var(--lamp)}
-.tk-hero h1{font:800 clamp(44px,6.4vw,86px)/.95 var(--display);letter-spacing:-.035em;margin:0}
+.tk-hero h2{font:800 clamp(44px,6.4vw,86px)/.95 var(--display);letter-spacing:-.035em;margin:0}
 .tk-hero .lede{color:#cdd8e2;font-size:clamp(17px,1.5vw,20px);max-width:34em;margin:18px 0 0}
 .tk-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
 .tk-try{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;counter-reset:tk}

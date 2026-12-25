@@ -1,5 +1,6 @@
 # "Test the kiosk" — live demo of the real kiosk software + every size we install, drawn to scale.
 from lib import *
+import stage3d
 
 TK_KIOSK_REMOTE = "https://kiosk.citypulsekiosks.com/kiosk-app/?demo=1"
 
@@ -11,12 +12,12 @@ def tk_page():
         ("Find the ad space", "The card along the bottom is where local businesses appear — on every screen."),
     ]
     tries_html = "".join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in tries)
-    return f'''
+    return stage3d.stage(first="touch", title="Test the kiosk.", intro="Tap the screen. It runs the real CityPulse interface, and every touch lights up the city around it.") + f'''
 <section class="tk-hero" aria-labelledby="tk-title"><div class="wrap tk-hero-grid">
   <div class="tk-copy">
     {crumbs([("The kiosk", "kiosk/"), ("Test the kiosk", "test-the-kiosk/")])}
     <p class="eyebrow">Live demo</p>
-    <h1 id="tk-title">Test the kiosk.</h1>
+    <h2 id="tk-title">Ask it anything.</h2>
     <p class="lede">This is the real CityPulse software — the same screen guests use in the lobby at Hotel Lexen. Tap it, ask it a question, wander around. The ads are placeholders, so nothing you tap goes anywhere.</p>
     <ol class="tk-try">{tries_html}</ol>
     <div class="tk-controls" role="group" aria-label="Demo controls">
