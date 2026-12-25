@@ -147,7 +147,7 @@ export async function mount(el, opts = {}) {
   function frame(dt) { size(); advance(dt); render(); placeLabels(dt); if (opts.onFrame) opts.onFrame(st, dt); }
   const slow = api.slow = { n: 0, ema: .016, lvl: 0, run: 0 }; let last = 0, raf = 0, running = false;
   /* how much is drawn: 0 everything, 1 edges drawn twice, 2 edges smoothed afterwards, 3 a slightly smaller picture, 4 smaller still and no glow */
-  const pr0 = pr, sm0 = post.samples; function detail(l) { slow.lvl = l; post.samples = l === 0 ? sm0 : l === 1 ? Math.min(sm0, 2) : 0; pr = l < 3 ? pr0 : Math.max(.7, pr0 * (l === 3 ? .8 : .66)); post.levels = l < 3 ? 3 : 2; post.bloom = l < 4; M.simple(l > 1); U.uNeb.value = l < 3 ? 1 : 0; st.dirty = true; size(); }
+  const pr0 = pr, sm0 = post.samples; function detail(l) { slow.lvl = l; post.samples = l === 0 ? sm0 : l === 1 ? Math.min(sm0, 2) : 0; pr = l < 3 ? pr0 : Math.max(.7, pr0 * (l === 3 ? .8 : .66)); post.levels = l < 3 ? 3 : 2; post.bloom = l < 4; M.simple(l > 1); st.dirty = true; size(); }
   /* a few hidden frames show what this machine can keep up with, so the opening already runs smoothly */
   function trial() {
     const gl = R.getContext(), px = new Uint8Array(4), on = U.uOn.value, k = tick.k, vis = tick.mesh.visible, pw = G.uPow.value; U.uOn.value = 9; G.uPow.value = 1; const log = [], time = n => { let b = 1e9; for (let i = 0; i < n; i++) { const s = performance.now(); render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (i > 1) b = Math.min(b, performance.now() - s); } return b; };
