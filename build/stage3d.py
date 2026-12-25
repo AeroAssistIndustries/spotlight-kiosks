@@ -2,7 +2,7 @@
 # Markup lives in build/k3d/stage.html, the code in build/k3d/src (bundled to assets/k3d/city.js by build/k3d/build.sh).
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = "2"                                   # raise after every rebuild of assets/k3d so browsers fetch the new files
+V = "3"                                   # raise after every rebuild of assets/k3d so browsers fetch the new files
 CSS = (f"k3d/k3d.css?v={V}", f"k3d/renders.css?v={V}")
 JS = (f"k3d/city.js?v={V}",)
 
@@ -22,3 +22,13 @@ def renders():
     h = open(os.path.join(HERE, "k3d", "renders.html"), encoding="utf-8").read().strip()
     h = h.replace('class="r3 ', 'class="r3 k3-site ')
     return "\n" + h.replace("k3d/img/", "{R}assets/k3d/img/").replace("https://citypulsekiosks.com/#get-started", "{R}#get-started").replace(' target="_blank" rel="noopener"', "") + "\n"
+
+def film():
+    """The home page hero: the same stage with no buttons to learn. It plays by itself behind the home headline (build/k3d/film.html)."""
+    import re
+    f = open(os.path.join(HERE, "k3d", "film.html"), encoding="utf-8").read().strip()
+    h = re.sub(r'<div data-m="orbit" class="on">.*?</div>\n(?=<div data-m="touch">)', lambda m: f + "\n", stage(), count=1, flags=re.S)
+    assert "k3-cta" in h
+    h = h.replace('class="k3 k3-site" id="k3"', 'class="k3 k3-site k3-film" id="k3" data-reel="1"').replace("https://citypulsekiosks.com/#get-started", "#get-started").replace("https://citypulsekiosks.com/hosts/", "{R}hosts/")
+    strip = open(os.path.join(HERE, "k3d", "strip.html"), encoding="utf-8").read().strip()
+    return h + strip + "\n"

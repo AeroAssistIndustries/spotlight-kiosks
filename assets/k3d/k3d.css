@@ -94,9 +94,24 @@ button.k3-l{pointer-events:auto}
 .k3-wait i{display:block;height:100%;width:40%;background:var(--teal);animation:k3w 1.1s ease-in-out infinite}
 @keyframes k3w{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
 .k3.k3-live .k3-wait,.k3.k3-off .k3-wait{opacity:0}
-.k3-flat{display:none}.k3.k3-off .k3-bar,.k3.k3-off .k3-tog,.k3.k3-off .k3-copy .k3-row{display:none}.k3.k3-off .k3-copy .k3-flat{display:inline-flex;margin-top:24px}
+.k3-flat{display:none}.k3.k3-off .k3-bar,.k3.k3-off .k3-tog,.k3.k3-off .k3-copy .k3-row{display:none}.k3.k3-off .k3-copy .k3-flat{display:inline-flex;margin-top:24px}.k3-film.k3-off .k3-copy .k3-row{display:flex}
 @media (max-width:1180px){.k3-tog button span{display:none}.k3-tog button{width:46px;padding:0;justify-content:center}.k3-bar button{padding:0 14px;font-size:15px}.k3-bar .k3-play{width:46px;padding:0}}
 @media (max-width:900px){.k3-bar button:not(.k3-play) svg{display:none}}
+/* the home page hero: the kiosk plays by itself behind the headline */
+.k3-film .k3-bar,.k3-film .k3-tog{display:none}
+.k3-film .k3-copy{bottom:0}
+.k3 h1 em{font-style:normal;padding:0 .04em;background:linear-gradient(transparent 64%,rgba(34,199,182,.5) 64%,rgba(34,199,182,.5) 88%,transparent 88%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.k3-pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px!important;padding:8px 15px 8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#f4f6f7!important;font-size:14px!important;font-weight:600;line-height:1.2!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.k3-pill i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(34,199,182,.22)}
+.k3-call{margin-top:16px!important;font-size:15px!important}
+.k3-call a{color:#fff;font-weight:650;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.k3-btn .cp-was{opacity:.6;margin-right:.3em}
+.k3-strip{--teal:#22C7B6;background:#03070d;color:#fff;border-top:1px solid rgba(255,255,255,.12);padding:22px var(--k3-left,max(5vw,24px));font-family:"CP Inter","Inter",-apple-system,"Helvetica Neue",Arial,sans-serif}
+.k3-strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px}
+.k3-strip b{display:block;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff}
+.k3-strip span{font-size:14px;line-height:1.35;color:rgba(255,255,255,.72)}
+.k3-strip .cp-p{font:inherit;color:inherit;letter-spacing:inherit;display:inline;margin:0}
+.k3-strip .cp-badge{margin-left:4px;font-size:10.5px;color:#fff}
 /* a phone on its side */
 @media (max-height:520px){
 .k3{height:100vh;height:100svh;min-height:340px}
@@ -151,7 +166,20 @@ button.k3-l{pointer-events:auto}
 .k3-scrim,.k3[data-mode] .k3-scrim{top:auto;right:0;width:auto;height:0;opacity:1;background:linear-gradient(180deg,rgba(3,7,13,0),rgba(3,7,13,.94) 62px,#03070d 120px);transition:height .5s cubic-bezier(.2,.8,.2,1)}
 .k3[data-mode=touch] .k3-tog,.k3[data-mode=ad] .k3-tog{opacity:0;pointer-events:none}
 .k3-wait{bottom:100px}
+.k3-film .k3-copy>div[data-m=orbit]{top:calc(26px + env(safe-area-inset-top,0px));bottom:16px;display:flex;flex-direction:column;pointer-events:none}
+.k3-film .k3-copy>div[data-m=orbit]>*{pointer-events:auto}
+.k3-film .k3-pill,.k3-film .k3-lede{display:none}
+.k3-film .k3-copy>div[data-m=orbit] .k3-row{position:static;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.k3-film .k3-btn{flex:1 1 0;min-width:0;min-height:50px;padding:0 6px;font-size:14.5px;letter-spacing:-.02em;white-space:nowrap}
+.k3-film .k3-scrim,.k3-film[data-mode] .k3-scrim{background:linear-gradient(180deg,rgba(3,7,13,0),rgba(3,7,13,.74) 42%,rgba(3,7,13,.92))}
+.k3-film .k3-btn.line{background:rgba(6,13,22,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.k3-film .k3-call{margin-top:10px!important;font-size:14px!important;text-align:center;max-width:none}
+.k3-film .k3-wait{bottom:150px}
+.k3.k3-film{min-height:500px}
+.k3-strip{padding:18px 20px}.k3-strip ul{gap:10px}.k3-strip b{font-size:18px}.k3-strip span{font-size:12.5px}
 }
+@media (max-width:379px){.k3-film .k3-btn{flex:1 1 100%}}
+@media (min-width:600px) and (max-width:1099px) and (max-aspect-ratio:20/23){.k3-film .k3-btn{font-size:17px;min-height:54px}.k3-film .k3-call{font-size:16px!important}}
 @media (min-width:600px) and (max-width:1099px) and (max-aspect-ratio:20/23){
 .k3{max-height:1366px}
 .k3 h1{font-size:62px}.k3-copy>div[data-m=orbit]{left:40px;right:40px;top:56px}.k3-copy>div[data-m=orbit] p{font-size:20px;margin-top:18px}

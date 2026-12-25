@@ -159,6 +159,51 @@ add_action( 'init', function () {
 	}
 }, 22 );
 
+/** Once (theme 1.5.1, Dec 2026): the home page opens with the 3D kiosk in place of the text hero. Only that one block changes. The orange ring left the 3D kiosk, so the line that mentioned it on /kiosk/ and /test-the-kiosk/ is reworded. WordPress keeps the earlier versions under Revisions. */
+add_action( 'init', function () {
+	if ( (int) get_option( 'citypulse_hero3d_v' ) >= 1 ) {
+		return;
+	}
+	$new = json_decode( (string) file_get_contents( get_theme_file_path( 'content/home-3d.json' ) ), true ); // phpcs:ignore
+	if ( empty( $new['hero'] ) ) {
+		return;
+	}
+	update_option( 'citypulse_hero3d_v', 1 );
+	kses_remove_filters();
+	$id = (int) get_option( 'page_on_front' );
+	$pg = $id ? get_post( $id ) : get_page_by_path( 'home' );
+	if ( $pg && false === strpos( $pg->post_content, 'k3-film' ) && preg_match_all( '/<!-- wp:html -->.*?<!-- \/wp:html -->/s', $pg->post_content, $m ) ) {
+		$out  = array();
+		$done = false;
+		foreach ( $m[0] as $b ) {
+			if ( ! $done && false !== strpos( $b, 'class="hero2"' ) ) {
+				$out[] = $new['hero'];
+				$done  = true;
+			} else {
+				$out[] = $b;
+			}
+		}
+		if ( $done ) {
+			wp_update_post( array( 'ID' => $pg->ID, 'post_content' => wp_slash( implode( "\n\n", $out ) ) ) );
+		}
+	}
+	foreach ( array( 'kiosk', 'test-the-kiosk' ) as $slug ) {
+		$pg  = get_page_by_path( $slug );
+		if ( ! $pg ) {
+			continue;
+		}
+		$c = str_replace( 'Type it and watch the card and the ring change.', 'Type it and watch the kiosk screen change.', $pg->post_content );
+		$c = (string) preg_replace( '/(id="k3" data-assets="[^"]*" data-v=")\d+"/', '${1}' . (int) $new['v'] . '"', $c ); // so browsers fetch the new 3D files
+		if ( $c !== $pg->post_content ) {
+			wp_update_post( array( 'ID' => $pg->ID, 'post_content' => wp_slash( $c ) ) );
+		}
+	}
+	kses_init_filters();
+	if ( function_exists( 'wp_cache_flush' ) ) {
+		wp_cache_flush();
+	}
+}, 23 );
+
 /** Once per brand update: fix the site name if the host set it as one word (e.g. "Citypulsekiosks"). */
 add_action( 'init', function () {
 	if ( (int) get_option( 'citypulse_brand_v' ) >= 2 ) {

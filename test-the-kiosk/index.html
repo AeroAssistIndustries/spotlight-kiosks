@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/styles.css?v=20261013p">
-<link rel="stylesheet" href="../assets/k3d/k3d.css?v=2"><link rel="stylesheet" href="../assets/k3d/renders.css?v=2"></head>
+<link rel="stylesheet" href="../assets/k3d/k3d.css?v=3"><link rel="stylesheet" href="../assets/k3d/renders.css?v=3"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -36,7 +36,7 @@
 </header>
 <main id="main">
 
-<section class="k3 k3-site" id="k3" data-assets="../assets/k3d/" data-v="2" data-live="1" data-start="touch" data-tour="1" aria-label="The CityPulse kiosk in 3D">
+<section class="k3 k3-site" id="k3" data-assets="../assets/k3d/" data-v="3" data-live="1" data-start="touch" data-tour="1" aria-label="The CityPulse kiosk in 3D">
 <picture><source media="(max-width:559px),(max-width:759px) and (min-height:521px),(max-width:1099px) and (max-aspect-ratio:20/23)" srcset="../assets/k3d/dark-m.webp" data-full="../assets/k3d/poster-m.webp"><img class="k3-poster" src="../assets/k3d/dark.webp" data-full="../assets/k3d/poster.webp" alt="A CityPulse kiosk standing on a small glowing city planet, ringed by lights that read Your business here" fetchpriority="high"></picture>
 <canvas role="img" aria-label="Interactive 3D kiosk. Tap its screen to use it, drag to walk around it."></canvas>
 <div class="k3-labels"></div>
@@ -45,7 +45,7 @@
 <div data-m="orbit" class="on"><h1>Test the kiosk.</h1><p>Tap the screen. It runs the real CityPulse interface, and every touch lights up the city around it.</p><div class="k3-row"><button class="k3-btn" type="button" data-mode="touch">Use the screen</button><button class="k3-btn line" type="button" data-mode="ad">Put your name on it</button></div><a class="k3-btn k3-flat" href="../kiosk-app/?demo=1">Open the live demo</a></div>
 <div data-m="touch"><h2>Tap anything.</h2><p>These are the screens guests use in the lobby at Hotel Lexen.</p><div class="k3-list"><button type="button" data-go="answer-0">Ask what time check-out is<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" data-go="cat-coffee">Find coffee on foot<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" data-go="plan-evening-0">Plan dinner and a show<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" data-go="near-all">See the neighborhood<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
 <div data-m="city"><h2>The neighborhood, in walking minutes.</h2><p>Every light is a real place near Hotel Lexen, at its true direction and walking time.</p><div class="k3-chips" role="group" aria-label="Show"><button type="button" data-cat="all">Everything</button><button type="button" data-cat="eat" style="--c:#FFC25C">Eat &amp; drink</button><button type="button" data-cat="coffee" style="--c:#FF9A5A">Coffee</button><button type="button" data-cat="todo" style="--c:#4FF0DA">Things to do</button><button type="button" data-cat="essentials" style="--c:#7FA4FF">Essentials</button><button type="button" data-cat="getting" style="--c:#B99BFF">Getting around</button><button type="button" data-cat="plan" style="--c:#FFC25C">Dinner &amp; a show</button></div></div>
-<div data-m="ad"><h2>Your name, on every screen.</h2><p>Type it and watch the card and the ring change.</p><form class="k3-form" autocomplete="off"><label for="k3-name">Business name<input type="text" id="k3-name" maxlength="60" placeholder="Your business"></label><label for="k3-kind">What you do<input type="text" id="k3-kind" maxlength="60" placeholder="Dinner nearby"></label><div class="k3-row"><label class="k3-btn line k3-file" for="k3-logo">Add your logo<input type="file" id="k3-logo" accept="image/*"></label><a class="k3-btn" id="k3-cta" href="../#get-started">Get started</a></div></form></div>
+<div data-m="ad"><h2>Your name, on every screen.</h2><p>Type it and watch the kiosk screen change.</p><form class="k3-form" autocomplete="off"><label for="k3-name">Business name<input type="text" id="k3-name" maxlength="60" placeholder="Your business"></label><label for="k3-kind">What you do<input type="text" id="k3-kind" maxlength="60" placeholder="Dinner nearby"></label><div class="k3-row"><label class="k3-btn line k3-file" for="k3-logo">Add your logo<input type="file" id="k3-logo" accept="image/*"></label><a class="k3-btn" id="k3-cta" href="../#get-started">Get started</a></div></form></div>
 <div data-m="parts"><h2>Take it apart.</h2><p>From the interface down to the service door.</p><div class="k3-range"><span>Whole</span><input type="range" id="k3-apart" min="0" max="100" value="0" aria-label="Take the kiosk apart"><span>In pieces</span></div></div>
 <div data-m="sizes"><h2>Five sizes, one interface.</h2><p class="k3-spec">Pick one to see where it fits. The software and the ad space stay the same.</p><div class="k3-sizes" role="group" aria-label="Size"><button type="button" data-size="c21"><b>21.5″</b>Countertop</button><button type="button" data-size="w27"><b>27″</b>Wall</button><button type="button" data-size="f32"><b>32″</b>Stand</button><button type="button" data-size="t43"><b>43″</b>Totem</button><button type="button" data-size="x55"><b>55″</b>Tower</button></div></div>
 </div>
@@ -131,7 +131,7 @@
 
 <script src="../assets/config.js"></script>
 <script src="../assets/integrations.js"></script>
-<script src="../assets/k3d/city.js?v=2"></script><script src="../assets/test-kiosk.js"></script>
+<script src="../assets/k3d/city.js?v=3"></script><script src="../assets/test-kiosk.js"></script>
 <script src="../assets/site.js?v=20261013p"></script>
 </body>
 </html>

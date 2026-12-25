@@ -1,43 +1,11 @@
 """Build every page of the CityPulse Kiosks site. Run: python3 build/build.py"""
 from lib import *
 from urllib.parse import quote_plus
+import stage3d
 
 # ================================================================ HOME
 home = f'''
-<section class="hero2">
-  <div class="wrap hero2-grid">
-    <div class="hero2-copy">
-      <p class="live-pill"><i aria-hidden="true"></i>Now booking in 153 cities · all 50 states</p>
-      <h1>Turn wait time into <em class="hl">opportunity.</em></h1>
-      <p class="lede">Useful visitor information and local business advertising, together on one touch screen — in the lobbies, lounges and waiting rooms where people pause.</p>
-      {btns(("Get started — [[P:y1]]/yr","#get-started"),("Host a kiosk for free","hosts/","btn-ghost"))}
-      <ul class="hero2-points"><li><b>From [[P:y1]]</b><span>a year, or [[P:mo]] a month [[BADGE]]</span></li><li><b>Every tap</b><span>counted and reported</span></li><li><b>$0</b><span>for qualified host venues</span></li></ul>
-    </div>
-    <div class="slider" data-slider aria-roledescription="carousel" aria-label="CityPulse Kiosks highlights">
-      <div class="slides">
-        <figure class="slide slide-photo" aria-roledescription="slide" aria-label="1 of 3">
-          <img src="{{R}}assets/kiosk-lexen.jpg" alt="CityPulse kiosk showing the Hotel Lexen guest directory in the hotel lounge" width="1600" height="1200" fetchpriority="high" style="object-position:62% 50%">
-          <figcaption><b>The Guest Directory</b><span>Dining, amenities and local guides for hotel guests.</span></figcaption>
-        </figure>
-        <div class="slide slide-cycle" aria-roledescription="slide" aria-label="2 of 3" hidden>
-          <div class="slide-cycle-in"><p class="slide-kicker">New to kiosk advertising?</p><h2>Here's how it pays off.</h2>{cycle("small")}</div>
-        </div>
-        <div class="slide slide-ad" aria-roledescription="slide" aria-label="3 of 3" hidden>
-          <div class="slide-ad-in">{mini("your venue", ("Dining","Amenities","Local guide","Events"), "black")}
-            <div><p class="slide-kicker">Your business here</p><h2>On every screen, all year.</h2>
-              <ul class="slide-pkgs"><li><span>1 location</span><b>[[W:y1]] [[P:y1]]/yr</b></li><li><span>3 locations</span><b>[[W:y3]] [[P:y3]]/yr</b></li><li class="best"><span>5 locations</span><b>[[W:y5]] [[P:y5]]/yr</b></li></ul>
-              <p class="slide-note">Or [[P:mo]] a month per location. [[SALE]]</p><a class="btn btn-dark btn-small" href="{{R}}pricing/">See packages</a></div></div>
-        </div>
-      </div>
-      <div class="slider-ctrl">
-        <button class="sl-prev" type="button" aria-label="Previous slide">{icon("arrowl","")}</button>
-        <div class="sl-dots" role="tablist" aria-label="Choose a slide"><button role="tab" aria-selected="true" aria-label="Hotel lobby kiosk"></button><button role="tab" aria-selected="false" aria-label="How it pays off"></button><button role="tab" aria-selected="false" aria-label="Advertising packages"></button></div>
-        <button class="sl-next" type="button" aria-label="Next slide">{icon("arrow","")}</button>
-      </div>
-    </div>
-  </div>
-</section>
-
+{stage3d.film()}
 <section class="section journey-sec" aria-labelledby="jy-title"><div class="wrap">
   <div class="section-head"><h2 id="jy-title">How it works, start to finish.</h2><p>New to kiosk advertising? People in a lobby or waiting room have a few minutes and a question — where to eat, what to do. Our kiosk answers it, and your ad is on every screen while they look.</p></div>
   {film()}
@@ -74,7 +42,7 @@ home = f'''
 
 {cta_band()}
 '''
-page("", "Turn wait time into opportunity", "Touch-screen kiosks that give visitors useful venue information and put local businesses in front of them. Free for qualified venues. Local ads from [[T:y1]] a year or [[T:mo]] a month.", home, active="", extra_js=("checkout.js",))
+page("", "Turn wait time into opportunity", "Touch-screen kiosks that give visitors useful venue information and put local businesses in front of them. Free for qualified venues. Local ads from [[T:y1]] a year or [[T:mo]] a month.", home, active="", extra_js=stage3d.JS + ("checkout.js",), extra_css=stage3d.CSS[:1])
 
 # ================================================================ THE KIOSK
 import stage3d
