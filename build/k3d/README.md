@@ -28,12 +28,17 @@ steps, draws at most 30 pictures a second, rests when nobody touches it, and dra
 ### Making the film again
 
 ```
-python3 capture/film.py http://127.0.0.1:8822/ /tmp/wide 1920 970 1.33334       # 912 pictures, 2560 wide
-python3 capture/film.py http://127.0.0.1:8822/ /tmp/phone 390 844 2.76924       # 1080 wide
-bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-2560.mp4 2560 1190 28
-bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-1600.mp4 1600 744 25
-bash capture/film_join.sh /tmp/phone ../../assets/k3d/film/home-phone.mp4 1080 2124 31
-PICK=898 python3 capture/film.py ... /tmp/open 1920 970 2                      # the opening picture, 3840 wide
+python3 capture/film.py http://127.0.0.1:8822/ /tmp/wide 1920 970 2             # 912 pictures, 3840 wide: the master every wide film is made from
+python3 capture/film.py http://127.0.0.1:8822/ /tmp/phone 390 844 4.153847      # 1620 wide: the master for phones
+export FFMPEG=/usr/bin/ffmpeg                                                   # the plain encoder, so the quality numbers below mean what they say
+bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-3840.mp4  3840 1786 0 hevc 6100   # 4K, held under Cloudflare Pages' 25 MB a file
+bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-2560h.mp4 2560 1190 24 hevc
+bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-2560.mp4  2560 1190 22
+bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-1600.mp4  1600 744 22
+bash capture/film_join.sh /tmp/phone ../../assets/k3d/film/home-phone-1440.mp4 1440 2832 25 hevc
+bash capture/film_join.sh /tmp/phone ../../assets/k3d/film/home-phone-h.mp4    1080 2124 25 hevc
+bash capture/film_join.sh /tmp/phone ../../assets/k3d/film/home-phone.mp4      1080 2124 24
+# the opening pictures are picture 0898 of each master, saved as AVIF at quality 82 (and one JPEG)
 ```
 
 Afterwards raise `V` in `build/stage3d.py` and `CITYPULSE_3D` in the WordPress theme's `functions.php`.

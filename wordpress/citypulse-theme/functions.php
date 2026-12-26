@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.5.10' );
+define( 'CITYPULSE_VERSION', '1.5.11' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -96,7 +96,7 @@ add_filter( 'run_wptexturize', function ( $run ) {
 
 /** The 3D kiosk's first picture and file version. The page content names the files of the day it was written; on output the theme puts in
     today's: the opening picture of the film, in the size the window needs, and the number that makes browsers fetch matching files. */
-define( 'CITYPULSE_3D', '7' );
+define( 'CITYPULSE_3D', '8' );
 add_filter( 'the_content', function ( $c ) {
 	if ( false === strpos( $c, 'id="k3"' ) ) {
 		return $c;

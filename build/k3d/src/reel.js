@@ -14,6 +14,14 @@ export function reel(el, base, v) {
   let seen = true, held = false, on = false; const run = () => { if (!on || held) return; if (seen && !document.hidden) { const p = f.play(); if (p && p.catch) p.catch(() => {}); } else f.pause(); };
   k.addEventListener('click', () => { held = !held; k.classList.toggle('held', held); k.setAttribute('aria-label', held ? 'Play the film' : 'Pause the film'); if (held) f.pause(); else run(); });
   document.addEventListener('visibilitychange', run); if ('IntersectionObserver' in window) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; run(); }, { threshold: .02 }).observe(el);
-  const begin = () => setTimeout(() => { const px = Math.max(innerWidth, 2.15 * innerHeight) * (devicePixelRatio || 1); f.src = base + 'film/' + (PHONE.matches ? 'home-phone' : px > 1950 && !/3g/.test(c.effectiveType || '') ? 'home-2560' : 'home-1600') + '.mp4' + (v ? '?v=' + v : ''); f.addEventListener('playing', () => { el.classList.add('k3-playing'); k.hidden = false; }, { once: true }); on = true; run(); }, 300);
+  /* The film in the size this screen can show. Wide: 3840, 2560 or 1600 across. Phones: 1440 or 1080 across.
+     Files ending in h, and the 3840 and 1440 ones, are HEVC: about half the weight for the same picture. They are offered only where the browser says it plays them smoothly on the graphics chip; everyone else gets H.264. */
+  const hevc = async (w, h, bps) => { try { const r = await navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="hvc1.1.6.L150.B0"', width: w, height: h, bitrate: bps, framerate: 30 } }); return !!(r.supported && r.smooth && r.powerEfficient); } catch (e) { return false; } };
+  const begin = () => setTimeout(async () => { const d = devicePixelRatio || 1, px = Math.max(innerWidth, 2.15 * innerHeight) * d, dl = c.downlink === undefined ? 99 : c.downlink, slow = /3g/.test(c.effectiveType || ''), url = n => base + 'film/' + n + '.mp4' + (v ? '?v=' + v : ''); let n;
+    if (PHONE.matches) n = await hevc(1440, 2832, 5e6) ? (innerWidth * d >= 1250 && dl >= 2.5 && !slow ? 'home-phone-1440' : 'home-phone-h') : 'home-phone';
+    else if (px > 3000 && dl >= 5 && !slow && await hevc(3840, 1786, 7e6)) n = 'home-3840';
+    else n = px > 1950 && dl >= 2.5 && !slow ? (await hevc(2560, 1190, 4e6) ? 'home-2560h' : 'home-2560') : 'home-1600';
+    const back = { 'home-3840': 'home-2560', 'home-2560h': 'home-2560', 'home-phone-1440': 'home-phone', 'home-phone-h': 'home-phone' }; f.addEventListener('error', () => { if (back[n]) { n = back[n]; f.dataset.film = n; f.src = url(n); run(); } }); // a browser that said yes and then could not
+    f.src = url(n); f.dataset.film = n; f.addEventListener('playing', () => { el.classList.add('k3-playing'); k.hidden = false; }, { once: true }); on = true; run(); }, 300);
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin); return f;
 }
