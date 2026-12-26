@@ -1,6 +1,6 @@
 # Fresh Site (WordPress plugin)
 
-Keeps returning visitors on the current version of a site. Installed on citypulsekiosks.com and aeroassist.us (Dec 2026); landmarkdigi.com is next.
+Keeps returning visitors on the current version of a site. Installed on citypulsekiosks.com, aeroassist.us and landmarkdigi.com (Dec 2026).
 
 Every page carries one number: when the site last changed (last edit to a page or post, last theme or plugin upload, last WordPress update).
 A browser remembers the number it last saw. When a page shows a newer one, the browser is told to drop everything it saved from the site
