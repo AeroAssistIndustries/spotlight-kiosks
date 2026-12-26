@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.5.12' );
+define( 'CITYPULSE_VERSION', '1.5.13' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -97,6 +97,21 @@ add_filter( 'run_wptexturize', function ( $run ) {
 /** The 3D kiosk's first picture and file version. The page content names the files of the day it was written; on output the theme puts in
     today's: the opening picture of the film, in the size the window needs, and the number that makes browsers fetch matching files. */
 define( 'CITYPULSE_3D', '10' );
+
+/* Nobody stays on an old copy of the site. A browser that was here before an update still holds the last version's pictures (they are kept
+   for up to a week, see assets/.htaccess). The first page it opens after each update tells it to drop everything it saved from this site,
+   once; the small cp_fresh cookie remembers which version it has, so it is not asked again until the next update. */
+add_action( 'send_headers', function () {
+	if ( is_admin() || headers_sent() ) {
+		return;
+	}
+	$v = CITYPULSE_VERSION . '-' . CITYPULSE_3D;
+	if ( isset( $_COOKIE['cp_fresh'] ) && $_COOKIE['cp_fresh'] === $v ) {
+		return;
+	}
+	header( 'Clear-Site-Data: "cache"' );
+	setcookie( 'cp_fresh', $v, array( 'expires' => time() + YEAR_IN_SECONDS, 'path' => '/', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax' ) );
+} );
 add_filter( 'the_content', function ( $c ) {
 	if ( false === strpos( $c, 'id="k3"' ) ) {
 		return $c;
