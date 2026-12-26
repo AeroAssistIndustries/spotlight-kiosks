@@ -32,6 +32,8 @@ python3 capture/film.py http://127.0.0.1:8822/ /tmp/wide 1920 970 2             
 python3 capture/film.py http://127.0.0.1:8822/ /tmp/phone 390 844 4.153847      # 1620 wide: the master for phones
 export FFMPEG=/usr/bin/ffmpeg                                                   # the plain encoder, so the quality numbers below mean what they say
 bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-3840.mp4  3840 1786 0 hevc 6100   # 4K, held under Cloudflare Pages' 25 MB a file
+bash capture/film_join.sh /tmp/wide  /tmp/home-3840a.mp4 3840 1786 21                           # 4K in H.264 for browsers without HEVC: 45 MB, too heavy for one file
+bash capture/film_parts.sh /tmp/home-3840a.mp4 ../../assets/k3d/film/home-3840a              # so it is cut into pieces (home-3840a-1.mp4 ...); the number printed has to stand as PARTS in src/reel.js
 bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-2560h.mp4 2560 1190 24 hevc
 bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-2560.mp4  2560 1190 22
 bash capture/film_join.sh /tmp/wide  ../../assets/k3d/film/home-1600.mp4  1600 744 22

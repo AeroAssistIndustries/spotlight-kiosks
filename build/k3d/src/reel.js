@@ -15,13 +15,21 @@ export function reel(el, base, v) {
   k.addEventListener('click', () => { held = !held; k.classList.toggle('held', held); k.setAttribute('aria-label', held ? 'Play the film' : 'Pause the film'); if (held) f.pause(); else run(); });
   document.addEventListener('visibilitychange', run); if ('IntersectionObserver' in window) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; run(); }, { threshold: .02 }).observe(el);
   /* The film in the size this screen can show. Wide: 3840, 2560 or 1600 across. Phones: 1440 or 1080 across.
-     Files ending in h, and the 3840 and 1440 ones, are HEVC: about half the weight for the same picture. They are offered only where the browser says it plays them smoothly on the graphics chip; everyone else gets H.264. */
+     Files ending in h, and the 3840 and 1440 ones, are HEVC: about half the weight for the same picture. They are offered only where the browser says it plays them smoothly on the graphics chip; everyone else gets H.264.
+     home-3840a is the 3840 film in H.264, for 4K screens whose browser has no HEVC. At 45 MB it is too heavy for one file on Cloudflare Pages (25 MB a file), so it lies there in PARTS pieces (capture/film_parts.sh) that are read one after the other and handed to the film as they arrive. */
+  const T4 = 'video/mp4; codecs="avc1.640033"', PARTS = 3;
+  const avc4k = async () => { try { if (!window.MediaSource || !window.ReadableStream || !MediaSource.isTypeSupported(T4)) return false; const r = await navigator.mediaCapabilities.decodingInfo({ type: 'media-source', video: { contentType: T4, width: 3840, height: 1786, bitrate: 13e6, framerate: 30 } }); return !!(r.supported && r.smooth && r.powerEfficient); } catch (e) { return false; } };
   const hevc = async (w, h, bps) => { try { const r = await navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="hvc1.1.6.L150.B0"', width: w, height: h, bitrate: bps, framerate: 30 } }); return !!(r.supported && r.smooth && r.powerEfficient); } catch (e) { return false; } };
   const begin = () => setTimeout(async () => { const d = devicePixelRatio || 1, px = Math.max(innerWidth, 2.15 * innerHeight) * d, dl = c.downlink === undefined ? 99 : c.downlink, slow = /3g/.test(c.effectiveType || ''), url = n => base + 'film/' + n + '.mp4' + (v ? '?v=' + v : ''); let n;
     if (PHONE.matches) n = await hevc(1440, 2832, 5e6) ? (innerWidth * d >= 1250 && dl >= 2.5 && !slow ? 'home-phone-1440' : 'home-phone-h') : 'home-phone';
     else if (px > 3000 && dl >= 5 && !slow && await hevc(3840, 1786, 7e6)) n = 'home-3840';
+    else if (px > 3000 && dl >= 8 && !slow && await avc4k()) n = 'home-3840a';
     else n = px > 1950 && dl >= 2.5 && !slow ? (await hevc(2560, 1190, 4e6) ? 'home-2560h' : 'home-2560') : 'home-1600';
-    const back = { 'home-3840': 'home-2560', 'home-2560h': 'home-2560', 'home-phone-1440': 'home-phone', 'home-phone-h': 'home-phone' }; f.addEventListener('error', () => { if (back[n]) { n = back[n]; f.dataset.film = n; f.src = url(n); run(); } }); // a browser that said yes and then could not
-    f.src = url(n); f.dataset.film = n; f.addEventListener('playing', () => { el.classList.add('k3-playing'); k.hidden = false; }, { once: true }); on = true; run(); }, 300);
+    const back = { 'home-3840': 'home-2560', 'home-3840a': 'home-2560', 'home-2560h': 'home-2560', 'home-phone-1440': 'home-phone', 'home-phone-h': 'home-phone' }, fall = () => { if (back[n]) { n = back[n]; f.dataset.film = n; f.src = url(n); run(); } }; f.addEventListener('error', fall); // a browser that said yes and then could not
+    const pieces = () => { const ms = new MediaSource(), me = n, wait = t => new Promise(r => setTimeout(r, t)); f.src = URL.createObjectURL(ms); ms.addEventListener('sourceopen', async () => { try { const sb = ms.addSourceBuffer(T4), put = b => new Promise((ok, no) => { sb.onupdateend = ok; sb.onerror = no; sb.appendBuffer(b); });
+      for (let i = 1; i <= PARTS; i++) { while (n === me && f.buffered.length && f.buffered.end(f.buffered.length - 1) - f.currentTime > 12) await wait(400); // a piece is ten seconds of film: the next one is fetched when the film gets near it, so a film nobody looks at stops loading
+        if (n !== me) return; const r = await fetch(url(me + '-' + i)); if (!r.ok) throw 0; const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; if (n !== me) return rd.cancel(); await put(value); } }
+      ms.endOfStream(); } catch (e) { if (n === me) fall(); } }, { once: true }); };
+    if (n === 'home-3840a') pieces(); else f.src = url(n); f.dataset.film = n; f.addEventListener('playing', () => { el.classList.add('k3-playing'); k.hidden = false; }, { once: true }); on = true; run(); }, 300);
   if (document.readyState === 'complete') begin(); else addEventListener('load', begin); return f;
 }
