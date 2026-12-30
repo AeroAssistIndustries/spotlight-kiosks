@@ -2395,4 +2395,4 @@ label input[type=checkbox],label input[type=radio],.checklist input{flex:none}
 
 /* Live chat bubble (bottom right): keep it clear of the film's pause button and of the get-started bar on phones */
 @media (min-width:1100px),(min-width:761px) and (min-aspect-ratio:20/23){body .k3 .k3-hold{right:calc(22px + 60px + 18px)}}
-@media (max-width:760px){#lch-chat{--lch-bottom:84px}}
+@media (max-width:760px){#lch-chat{--lch-bottom:84px;--lch-bottom-m:84px}}
