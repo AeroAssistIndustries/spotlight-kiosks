@@ -2,7 +2,7 @@
 /**
  * Site hardening (theme 1.5.18, Dec 2026). Nothing here changes what visitors see.
  *
- * - XML-RPC off: nothing on the site uses it, and it is the usual door for password guessing and pingback abuse.
+ * - XML-RPC off (xmlrpc.php answers 403): nothing on the site uses it, and it is the usual door for password guessing and pingback abuse.
  * - The public "list of users" address, author pages and ?author=N answer nothing, so the admin account can't be looked up.
  * - Sign-in: one generic error message, and a pause after repeated wrong passwords from the same address.
  * - No editing of theme or plugin files from wp-admin.
@@ -15,7 +15,12 @@ if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
 	define( 'DISALLOW_FILE_EDIT', true );
 }
 
-/* XML-RPC: no methods at all (this also removes pingback.ping and system.multicall), and no pingback header. */
+/* XML-RPC: the address answers "403" and nothing else. The filters below stay as a second lock, and remove the pingback header. */
+if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
+	status_header( 403 );
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	exit( 'XML-RPC is turned off on this site.' );
+}
 add_filter( 'xmlrpc_enabled', '__return_false' );
 add_filter( 'xmlrpc_methods', '__return_empty_array' );
 add_filter( 'pings_open', '__return_false', 99 );
