@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.5.19' );
+define( 'CITYPULSE_VERSION', '1.5.20' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -159,7 +159,8 @@ function citypulse_current_attr( $href ) {
 }
 function citypulse_current_class( $key, $hrefs ) {
 	$p = citypulse_current_path();
-	if ( $p && ( 0 === strpos( $p, $key ) || in_array( $p, $hrefs, true ) ) ) {
+	/* The menu's own section ("advertise/…") or one of its pages. Matching whole path segments keeps look-alike addresses such as advertiser-agreement/ and kiosk-app/ from lighting up a menu. Blog pages belong to Company. */
+	if ( $p && ( 0 === strpos( $p, $key . '/' ) || in_array( $p, $hrefs, true ) || ( 'resources' === $key && 0 === strpos( $p, 'blog/' ) ) ) ) {
 		echo ' current';
 	}
 }

@@ -729,3 +729,9 @@ ${lines.map((l, i) => `<text x="90" y="${(tall ? 200 : 380) + i * fs * 1.08}" fo
   if (document.readyState === "complete") all(); else window.addEventListener("load", all);
   var t = 0; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(all, 350); });
 })();
+
+/* Small accessibility helpers: blog picture links repeat the title link beside them, so screen readers and the Tab key skip them; links that open a new tab don't hand the new page a reference to this one. */
+(() => {
+  document.querySelectorAll("a.lpb-card-img,a.lpb-feature-img").forEach(a => { if (!a.textContent.trim() && !a.getAttribute("aria-label")) { a.setAttribute("aria-hidden", "true"); a.tabIndex = -1; } });
+  document.querySelectorAll('a[target="_blank"]:not([rel])').forEach(a => { a.rel = "noopener"; });
+})();

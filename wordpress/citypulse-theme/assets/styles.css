@@ -2396,3 +2396,12 @@ label input[type=checkbox],label input[type=radio],.checklist input{flex:none}
 /* Live chat bubble (bottom right): keep it clear of the film's pause button and of the get-started bar on phones */
 @media (min-width:1100px),(min-width:761px) and (min-aspect-ratio:20/23){body .k3 .k3-hold{right:calc(22px + 60px + 18px)}}
 @media (max-width:760px){#lch-chat{--lch-bottom:84px;--lch-bottom-m:84px}}
+/* Live chat in CityPulse colours (the hub's own setting for this site is red): teal with navy lettering */
+#lch-chat{--c1:#22C7B6 !important;--c1t:#0F1C2B !important;--g:linear-gradient(135deg,#22C7B6,#13A797) !important;--gt:#0F1C2B !important;--ring:rgba(34,199,182,.28) !important}
+/* On phones the bubble only moves up while the get-started bar is showing; otherwise it sits in the corner */
+@supports selector(html:has(a)){@media (max-width:760px){html:not(:has(#m-cta.on)) #lch-chat{--lch-bottom:22px;--lch-bottom-m:16px}}}
+
+/* Readability (WCAG AA contrast): sale badge, the host band's label, and Pulse Club's outlined pills */
+.cp-badge{background:#D03F1F}
+.host-band .eyebrow,.host-band p.eyebrow{color:#07403A}
+.lp-scope .lp-pill:not(.lp-pill--solid){color:#0B7A70 !important}

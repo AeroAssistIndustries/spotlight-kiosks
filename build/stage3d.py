@@ -3,7 +3,7 @@
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 V = "10"                                   # raise after every rebuild of assets/k3d so browsers fetch the new files
-S = "7"                                   # the same for the two style files, which change more often than the films
+S = "8"                                   # the same for the two style files, which change more often than the films
 CSS = (f"k3d/k3d.css?v={S}", f"k3d/renders.css?v={S}")
 JS = (f"k3d/city.js?v={V}",)
 
