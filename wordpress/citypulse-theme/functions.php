@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.5.14' );
+define( 'CITYPULSE_VERSION', '1.5.15' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -195,3 +195,12 @@ add_action( 'template_redirect', function () {
 /** Don't advertise the WordPress version in the page head or feeds. */
 remove_action( 'wp_head', 'wp_generator' );
 add_filter( 'the_generator', '__return_empty_string' );
+
+/* /favicon.ico: browsers, search engines and link previews ask for this address directly. Without a Site Icon set, WordPress answers with its own "W" logo, so send the CityPulse icon instead. */
+add_action( 'do_faviconico', function () {
+	if ( has_site_icon() ) {
+		return;
+	}
+	wp_safe_redirect( get_theme_file_uri( 'assets/favicon.png' ), 302 );
+	exit;
+}, 5 );

@@ -314,12 +314,12 @@
     } catch (e) {
       /* keep the same payment key, so pressing Pay again can never charge twice */
       pay.disabled = false; pay.textContent = old;
-      return fail(null, "We couldn't confirm your payment because the connection dropped. Press Pay again (you won't be charged twice), or call us at (602) 975-5513.");
+      return fail(null, "We couldn't confirm your payment because the connection dropped. Press Pay again (you won't be charged twice), or call us at 602-975-5513.");
     }
     if (!r.ok || !j.ok) {
       if (r.status === 409 && j.coupon === false) { SQ.coupon = null; codeOpen = true; codeErr = ""; if (j.cents) SQ.cfg.prices[planKey()] = j.cents; SQ.idem = ""; dueChanged(); }
       else if (r.status === 409 && j.cents) { if (codeOn()) SQ.coupon.cents = j.cents; else SQ.cfg.prices[planKey()] = j.cents; dueChanged(); }
-      return undo(j.error || "The payment didn't go through. Try another card, or call us at (602) 975-5513.");
+      return undo(j.error || "The payment didn't go through. Try another card, or call us at 602-975-5513.");
     }
     paid(j);
   }

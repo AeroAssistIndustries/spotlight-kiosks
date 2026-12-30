@@ -204,6 +204,33 @@ add_action( 'init', function () {
 	}
 }, 23 );
 
+/** Once (theme 1.5.15, Dec 2026): the Privacy Policy named GitHub Pages and Google Fonts as the Site's providers and said the Site sets no cookies. The site is on GoDaddy with its own fonts, and the host sets visit cookies. Only those two sentences and the effective date change, on the Privacy Policy page only. */
+add_action( 'init', function () {
+	if ( (int) get_option( 'citypulse_privacy_v' ) >= 1 ) {
+		return;
+	}
+	$pg = get_page_by_path( 'privacy' );
+	if ( $pg ) {
+		$swap = array(
+			'The Site is hosted by GitHub Pages and uses fonts served by Google Fonts. When your browser loads a page, these providers receive standard technical information' => 'The Site is hosted by GoDaddy, and the kiosk demo loads files from kiosk.citypulsekiosks.com, which a separate hosting provider serves. When your browser loads a page, these providers receive standard technical information',
+		);
+		foreach ( array( "'", '’', '&#039;', '&#x27;', '&rsquo;', '&#8217;' ) as $q ) {
+			$swap[ 'The Site doesn' . $q . 't set its own cookies or run analytics or advertising trackers.' ] = 'Our hosting provider sets cookies that measure visits to the Site, such as the pages viewed, the referring site and the type of browser and device. If you sign in to Pulse Club or the advertiser dashboard, your browser keeps a sign-in cookie or token so you stay signed in. The Site doesn' . $q . 't run advertising trackers.';
+		}
+		$new = strtr( $pg->post_content, $swap );
+		if ( $new !== $pg->post_content ) {
+			$new = str_replace( 'Effective October 22, 2026', 'Effective December 29, 2026', $new );
+			kses_remove_filters();
+			wp_update_post( array( 'ID' => $pg->ID, 'post_content' => wp_slash( $new ) ) );
+			kses_init_filters();
+		}
+	}
+	update_option( 'citypulse_privacy_v', 1 );
+	if ( function_exists( 'wp_cache_flush' ) ) {
+		wp_cache_flush();
+	}
+}, 24 );
+
 /** Once per brand update: fix the site name if the host set it as one word (e.g. "Citypulsekiosks"). */
 add_action( 'init', function () {
 	if ( (int) get_option( 'citypulse_brand_v' ) >= 2 ) {

@@ -41,7 +41,7 @@
   const fine = window.matchMedia("(hover: hover) and (min-width: 981px)");
   items.forEach(item => {
     const btn = $(".nav-btn", item); let t;
-    btn.addEventListener("click", () => { const open = !item.classList.contains("open"); closeAll(item); item.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); });
+    btn.addEventListener("click", () => { const open = (fine.matches && item.matches(":hover")) || !item.classList.contains("open"); closeAll(item); item.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); });
     item.addEventListener("mouseenter", () => { if (!fine.matches) return; clearTimeout(t); closeAll(item); item.classList.add("open"); btn.setAttribute("aria-expanded", "true"); });
     item.addEventListener("mouseleave", () => { if (!fine.matches) return; t = setTimeout(() => { item.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }, 120); });
     item.addEventListener("keydown", e => { if (e.key === "Escape") { item.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.focus(); } });
@@ -236,6 +236,7 @@
       st.addEventListener("click", () => { if (cur === st.dataset.state) return; showState(st.dataset.state); });
       st.addEventListener("mouseenter", () => { if (cur) return; const n = allIn(st.dataset.state), k = kiosks.filter(q => q.stateName === st.dataset.state && q.status === "live").length; st.setAttribute("aria-label", `${st.dataset.state}: ${n} market${n === 1 ? "" : "s"}${k ? ", " + k + " live kiosk" + (k > 1 ? "s" : "") : ""}`); });
     });
+    $("#mk-q", bar).addEventListener("input", e => e.target.setCustomValidity(""));
     $(".mk-find", bar).addEventListener("submit", e => {
       e.preventDefault();
       const q = $("#mk-q", bar).value.trim().toLowerCase(); if (!q) return;

@@ -127,7 +127,8 @@ def footer():
       {socials_html()}
     </div>
   </div>
-  <div class="wrap footer-base"><span>© <span id="year">2026</span> CityPulse Kiosks. All rights reserved.</span><nav aria-label="Legal"><a href="{{R}}privacy/">Privacy Policy</a><a href="{{R}}terms/">Terms &amp; Conditions</a><a href="https://citypulse-sales-studio.pages.dev/" rel="nofollow">Team login</a></nav></div>
+  <div class="wrap footer-tm" style="padding-top:0;padding-bottom:18px;font-size:12px;line-height:1.55;opacity:.7"><p style="margin:0">All company names, hotel brands, logos and trademarks shown on this site are the property of their respective owners and are used for identification only. Their use does not imply any affiliation with, or endorsement by, those owners. CityPulse Kiosks is an independent company.</p></div>
+  <div class="wrap footer-base"><span>© <span id="year">2026</span> CityPulse Kiosks. All rights reserved.</span><nav aria-label="Legal"><a href="{{R}}privacy/">Privacy Policy</a><a href="{{R}}terms/">Terms &amp; Conditions</a><a href="https://sales.citypulsekiosks.com/" rel="nofollow">Team login</a></nav></div>
 </footer>
 <div class="m-cta" id="m-cta"><span><b>[[W:y1]] [[P:y1]]/yr</b>one location, or [[P:mo]]/mo<span class="cp-sale"> · 25% off</span></span><a class="btn" href="{{R}}#get-started">Get started</a></div>'''
 
@@ -172,6 +173,7 @@ def page(path, title, desc, body, active=None, kiosk=False, extra_js=(), extra_c
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
+{'' if path == '404/' else f'<link rel="canonical" href="https://citypulsekiosks.com/{path}">' + chr(10)}<meta name="robots" content="noindex, follow">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://kiosk.citypulsekiosks.com/assets/og-card.png">
@@ -200,7 +202,7 @@ def page(path, title, desc, body, active=None, kiosk=False, extra_js=(), extra_c
 <script src="{{R}}assets/config.js"></script>
 <script src="{{R}}assets/integrations.js"></script>
 {''.join(f'<script src="{{R}}assets/{j}"></script>' for j in extra_js)}
-<script src="{{R}}assets/site.js?v=20261225b"></script>
+<script src="{{R}}assets/site.js?v=20261229a"></script>
 </body>
 </html>
 '''
