@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'CITYPULSE_VERSION', '1.5.15' );
+define( 'CITYPULSE_VERSION', '1.5.16' );
 
 require get_theme_file_path( 'inc/settings.php' );
 require get_theme_file_path( 'inc/setup.php' );
@@ -204,3 +204,11 @@ add_action( 'do_faviconico', function () {
 	wp_safe_redirect( get_theme_file_uri( 'assets/favicon.png' ), 302 );
 	exit;
 }, 5 );
+
+/* Live chat (the Live Chat Hub on aeroassist.us, site "citypulse"): on the public pages only, not the kiosk screens, the phone guide or the team and advertiser tools. */
+add_action( 'wp_footer', function () {
+	if ( is_page( array( 'kiosk-app', 'kiosk-test', 'kiosk-show', 'kiosk-player', 'concierge', 'operations', 'host', 'company-documents', 'advertiser' ) ) ) {
+		return;
+	}
+	echo '<script src="https://aeroassist.us/wp-content/plugins/live-chat-hub/assets/widget.js?v=1.0.0" data-site="citypulse" data-api="https://aeroassist.us/wp-json/lch/v1" defer></script>' . "\n"; // phpcs:ignore WordPress.WP.EnqueuedResources
+}, 50 );

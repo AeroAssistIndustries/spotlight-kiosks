@@ -2392,3 +2392,7 @@ label input[type=checkbox],label input[type=radio],.checklist input{flex:none}
   /* tablets: a single article left in the last row takes the whole row, picture beside text */
   html body .lpb-grid>.lpb-card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 }
+
+/* Live chat bubble (bottom right): keep it clear of the film's pause button and of the get-started bar on phones */
+@media (min-width:1100px),(min-width:761px) and (min-aspect-ratio:20/23){body .k3 .k3-hold{right:calc(22px + 60px + 18px)}}
+@media (max-width:760px){#lch-chat{--lch-bottom:84px}}

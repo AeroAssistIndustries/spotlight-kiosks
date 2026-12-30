@@ -215,7 +215,7 @@ add_action( 'init', function () {
 			'The Site is hosted by GitHub Pages and uses fonts served by Google Fonts. When your browser loads a page, these providers receive standard technical information' => 'The Site is hosted by GoDaddy, and the kiosk demo loads files from kiosk.citypulsekiosks.com, which a separate hosting provider serves. When your browser loads a page, these providers receive standard technical information',
 		);
 		foreach ( array( "'", '’', '&#039;', '&#x27;', '&rsquo;', '&#8217;' ) as $q ) {
-			$swap[ 'The Site doesn' . $q . 't set its own cookies or run analytics or advertising trackers.' ] = 'Our hosting provider sets cookies that measure visits to the Site, such as the pages viewed, the referring site and the type of browser and device. If you sign in to Pulse Club or the advertiser dashboard, your browser keeps a sign-in cookie or token so you stay signed in. The Site doesn' . $q . 't run advertising trackers.';
+			$swap[ 'The Site doesn' . $q . 't set its own cookies or run analytics or advertising trackers.' ] = 'Our hosting provider sets cookies that measure visits to the Site, such as the pages viewed, the referring site and the type of browser and device. If you use the chat, or sign in to Pulse Club or the advertiser dashboard, your browser keeps a cookie or token so your conversation or sign-in stays open. The Site doesn' . $q . 't run advertising trackers.';
 		}
 		$new = strtr( $pg->post_content, $swap );
 		if ( $new !== $pg->post_content ) {
@@ -230,6 +230,43 @@ add_action( 'init', function () {
 		wp_cache_flush();
 	}
 }, 24 );
+
+/** Once (theme 1.5.16, Dec 2026): checkout asks the customer to accept the Advertiser Agreement, and the site had no page to read it on. Adds /advertiser-agreement/ (same clauses as the Sales Studio agreement) and links the checkout box to it. Nothing else changes. */
+add_action( 'init', function () {
+	if ( (int) get_option( 'citypulse_agreement_v' ) >= 1 ) {
+		return;
+	}
+	kses_remove_filters();
+	if ( ! get_page_by_path( 'advertiser-agreement' ) ) {
+		$pages = json_decode( file_get_contents( get_theme_file_path( 'content/pages.json' ) ), true ); // phpcs:ignore
+		foreach ( (array) $pages as $p ) {
+			if ( 'advertiser-agreement' !== $p['path'] ) {
+				continue;
+			}
+			$id = wp_insert_post( array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => $p['title'],
+				'post_name'    => $p['slug'],
+				'post_content' => wp_slash( $p['content'] ),
+			) );
+			if ( $id && ! is_wp_error( $id ) ) {
+				update_post_meta( $id, '_citypulse_desc', $p['description'] );
+			}
+		}
+	}
+	$from = '<span>I accept the Advertiser Agreement for this package: placement, artwork, renewal and cancellation terms.</span>';
+	$to   = '<span>I accept the <a href="{{CP_HOME}}advertiser-agreement/" target="_blank">Advertiser Agreement</a> for this package: placement, artwork, renewal and cancellation terms.</span>';
+	$home = get_post( (int) get_option( 'page_on_front' ) );
+	if ( $home && false !== strpos( $home->post_content, $from ) ) {
+		wp_update_post( array( 'ID' => $home->ID, 'post_content' => wp_slash( str_replace( $from, $to, $home->post_content ) ) ) );
+	}
+	kses_init_filters();
+	update_option( 'citypulse_agreement_v', 1 );
+	if ( function_exists( 'wp_cache_flush' ) ) {
+		wp_cache_flush();
+	}
+}, 25 );
 
 /** Once per brand update: fix the site name if the host set it as one word (e.g. "Citypulsekiosks"). */
 add_action( 'init', function () {
